@@ -1188,7 +1188,8 @@ html.a11y-contraste .resumo-item,
 html.a11y-contraste .vazio,
 html.a11y-contraste .modal-box,
 html.a11y-contraste .auth-card,
-html.a11y-contraste .a11y-panel{
+html.a11y-contraste .a11y-panel,
+html.a11y-contraste .avaliacao-form{
   background:#0b0b0b !important;
   color:#fff !important;
   border:1px solid #fff !important;
@@ -1216,7 +1217,8 @@ html.a11y-contraste a{
 html.a11y-contraste p,
 html.a11y-contraste .hero p,
 html.a11y-contraste .card-content p,
-html.a11y-contraste .details{
+html.a11y-contraste .details,
+html.a11y-contraste .avaliacao-intro{
   color:#f2f2f2 !important;
 }
 
@@ -1228,6 +1230,7 @@ html.a11y-contraste .btn-primary,
 html.a11y-contraste .btn-submit,
 html.a11y-contraste .more-properties-btn,
 html.a11y-contraste .mais-btn,
+html.a11y-contraste .btn-avaliacao,
 html.a11y-contraste .badge{
   background:#ffd400 !important;
   color:#000 !important;
@@ -1238,9 +1241,13 @@ html.a11y-contraste .btn-outline{
   color:#fff !important;
 }
 
-html.a11y-contraste .field input{
+html.a11y-contraste .field input,
+html.a11y-contraste .field-avaliacao input,
+html.a11y-contraste .field-avaliacao select,
+html.a11y-contraste .field-avaliacao textarea{
   color:#fff !important;
-  border-bottom-color:#fff !important;
+  background:#0b0b0b !important;
+  border-color:#fff !important;
 }
 
 html.a11y-contraste .field label,
@@ -1248,7 +1255,10 @@ html.a11y-contraste .terms,
 html.a11y-contraste .modal-sub,
 html.a11y-contraste .sub,
 html.a11y-contraste .modal-alt,
-html.a11y-contraste .auth-alt{
+html.a11y-contraste .auth-alt,
+html.a11y-contraste .field-avaliacao label,
+html.a11y-contraste .label-estrelas,
+html.a11y-contraste .estrelas-texto{
   color:#e6e6e6 !important;
 }
 
@@ -2172,10 +2182,855 @@ Continuar navegando
 
 </div>
 
-<script src="script.js"></script>
-<script src="carrossel.js"></script>
-<script src="avaliacoes.js"></script>
-<script src="acessibilidade.js"></script>
+<script>
+
+/* ==========================================================
+   1. MODAL DE CADASTRO
+   ========================================================== */
+
+const campos = {
+  nome: {
+    input: document.getElementById('nome'),
+    regra: v => v.trim().length >= 3 || 'Informe seu nome completo.'
+  },
+  email: {
+    input: document.getElementById('email'),
+    regra: v => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) || 'Informe um e-mail válido.'
+  },
+  senha: {
+    input: document.getElementById('senha'),
+    regra: v => v.length >= 8 || 'A senha precisa ter ao menos 8 caracteres.'
+  },
+  confirma: {
+    input: document.getElementById('confirma'),
+    regra: v => v === document.getElementById('senha').value || 'As senhas não coincidem.'
+  }
+};
+
+const navbar = document.getElementById('navbar');
+const modal = document.getElementById('modal-cadastro');
+const formArea = document.getElementById('modal-form-area');
+const successArea = document.getElementById('modal-success');
+const form = document.getElementById('form-cadastro');
+const btn = document.getElementById('btn-enviar');
+const termos = document.getElementById('termos');
+const termosField = document.getElementById('f-termos');
+const tel = document.getElementById('telefone');
+
+let ultimoFoco = null;
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+function abrirModal(){
+
+  ultimoFoco = document.activeElement;
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(() => document.getElementById('nome').focus(), 350);
+
+}
+
+function fecharModal(){
+
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+
+  document.body.style.overflow = '';
+
+  if(ultimoFoco) ultimoFoco.focus();
+
+}
+
+document.querySelectorAll('[data-abrir-cadastro]').forEach(el => {
+
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    abrirModal();
+  });
+
+});
+
+document.getElementById('fechar-modal').addEventListener('click', fecharModal);
+
+modal.addEventListener('click', e => {
+  if(e.target === modal) fecharModal();
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && modal.classList.contains('open')) fecharModal();
+});
+
+document.getElementById('fechar-sucesso').addEventListener('click', () => {
+
+  form.reset();
+
+  Object.keys(campos).forEach(chave => {
+    campos[chave].input.closest('.field').classList.remove('invalid');
+    campos[chave].input.closest('.field').querySelector('.error').textContent = '';
+  });
+
+  termosField.style.color = 'rgba(255,255,255,.55)';
+
+  btn.disabled = false;
+  btn.textContent = 'Criar conta';
+
+  successArea.style.display = 'none';
+  formArea.style.display = 'block';
+
+  fecharModal();
+
+});
+
+document.querySelectorAll('.toggle-pass').forEach(botao => {
+
+  botao.addEventListener('click', () => {
+
+    const input = document.getElementById(botao.dataset.target);
+    const icon = botao.querySelector('i');
+    const visivel = input.type === 'text';
+
+    input.type = visivel ? 'password' : 'text';
+
+    icon.classList.toggle('fa-eye', visivel);
+    icon.classList.toggle('fa-eye-slash', !visivel);
+
+  });
+
+});
+
+function validarCampo(chave){
+
+  const { input, regra } = campos[chave];
+  const field = input.closest('.field');
+  const resultado = regra(input.value);
+
+  if(resultado === true){
+    field.classList.remove('invalid');
+    field.querySelector('.error').textContent = '';
+    return true;
+  }
+
+  field.classList.add('invalid');
+  field.querySelector('.error').textContent = resultado;
+  return false;
+
+}
+
+Object.keys(campos).forEach(chave => {
+
+  campos[chave].input.addEventListener('blur', () => validarCampo(chave));
+
+  campos[chave].input.addEventListener('input', () => {
+    if(campos[chave].input.closest('.field').classList.contains('invalid')){
+      validarCampo(chave);
+    }
+  });
+
+});
+
+tel.addEventListener('input', () => {
+
+  let v = tel.value.replace(/\D/g, '').slice(0, 11);
+
+  if(v.length > 6){
+    v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  } else if(v.length > 2){
+    v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+  } else if(v.length > 0){
+    v = `(${v}`;
+  }
+
+  tel.value = v;
+
+});
+
+form.addEventListener('submit', e => {
+
+  e.preventDefault();
+
+  let valido = true;
+
+  Object.keys(campos).forEach(chave => {
+    if(!validarCampo(chave)) valido = false;
+  });
+
+  if(!termos.checked){
+    termosField.style.color = '#e08a8a';
+    valido = false;
+  } else {
+    termosField.style.color = 'rgba(255,255,255,.55)';
+  }
+
+  if(!valido) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Criando conta...';
+
+  setTimeout(() => {
+
+    const usuario = {
+      nome: campos.nome.input.value.trim(),
+      email: campos.email.input.value.trim().toLowerCase(),
+      telefone: tel.value.trim(),
+      criadoEm: new Date().toISOString()
+    };
+
+    try{
+      localStorage.setItem('pg_usuario', JSON.stringify(usuario));
+      localStorage.setItem('pg_sessao', JSON.stringify({
+        nome: usuario.nome,
+        email: usuario.email,
+        desde: usuario.criadoEm
+      }));
+    }catch(err){}
+
+    formArea.style.display = 'none';
+
+    document.getElementById('nome-user').textContent = usuario.nome.split(' ')[0];
+
+    successArea.style.display = 'block';
+
+  }, 1100);
+
+});
+
+/* ==========================================================
+   2. CARROSSEL E NAVEGAÇÃO LATERAL
+   ========================================================== */
+
+(function(){
+
+  const trilha = document.getElementById('carrossel-trilha');
+  const janela = document.getElementById('carrossel-janela');
+  const btnAnterior = document.getElementById('carrossel-anterior');
+  const btnProximo = document.getElementById('carrossel-proximo');
+  const indicadores = document.getElementById('carrossel-indicadores');
+
+  if(!trilha) return;
+
+  const cards = Array.from(trilha.children);
+  let pagina = 0;
+  let porPagina = 3;
+
+  function calcularPorPagina(){
+    const largura = window.innerWidth;
+    if(largura <= 768) return 1;
+    if(largura <= 1100) return 2;
+    return 3;
+  }
+
+  function totalPaginas(){
+    return Math.ceil(cards.length / porPagina);
+  }
+
+  function montarIndicadores(){
+
+    indicadores.innerHTML = '';
+
+    for(let i = 0; i < totalPaginas(); i++){
+
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.setAttribute('aria-label', 'Ir para o grupo ' + (i + 1));
+      botao.addEventListener('click', () => irPara(i));
+
+      indicadores.appendChild(botao);
+
+    }
+
+  }
+
+  function atualizar(){
+
+    const card = trilha.firstElementChild;
+
+    if(card){
+      const estilo = window.getComputedStyle(trilha);
+      const gap = parseFloat(estilo.columnGap || estilo.gap) || 0;
+      const passo = (card.getBoundingClientRect().width + gap) * porPagina;
+      trilha.style.transform = 'translateX(-' + (passo * pagina) + 'px)';
+    }
+
+    btnAnterior.disabled = pagina === 0;
+    btnProximo.disabled = pagina >= totalPaginas() - 1;
+
+    Array.from(indicadores.children).forEach((botao, i) => {
+      botao.classList.toggle('ativo', i === pagina);
+    });
+
+  }
+
+  function irPara(indice){
+
+    const maximo = totalPaginas() - 1;
+
+    pagina = Math.max(0, Math.min(indice, maximo));
+
+    atualizar();
+
+  }
+
+  btnAnterior.addEventListener('click', () => irPara(pagina - 1));
+  btnProximo.addEventListener('click', () => irPara(pagina + 1));
+
+  document.addEventListener('keydown', e => {
+
+    if(e.key === 'ArrowLeft') irPara(pagina - 1);
+    if(e.key === 'ArrowRight') irPara(pagina + 1);
+
+  });
+
+  let inicioX = 0;
+  let arrastando = false;
+
+  janela.addEventListener('pointerdown', e => {
+    inicioX = e.clientX;
+    arrastando = true;
+    janela.classList.add('arrastando');
+  });
+
+  janela.addEventListener('pointerup', e => {
+
+    if(!arrastando) return;
+
+    const distancia = e.clientX - inicioX;
+
+    if(Math.abs(distancia) > 60){
+      distancia < 0 ? irPara(pagina + 1) : irPara(pagina - 1);
+    }
+
+    arrastando = false;
+    janela.classList.remove('arrastando');
+
+  });
+
+  janela.addEventListener('pointerleave', () => {
+    arrastando = false;
+    janela.classList.remove('arrastando');
+  });
+
+  window.addEventListener('resize', () => {
+
+    const novo = calcularPorPagina();
+
+    if(novo !== porPagina){
+      porPagina = novo;
+      pagina = 0;
+      montarIndicadores();
+      atualizar();
+    }
+
+  });
+
+  porPagina = calcularPorPagina();
+  montarIndicadores();
+  atualizar();
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(atualizar);
+  }
+
+  const pontos = document.querySelectorAll('.nav-ponto');
+  const secoes = ['topo', 'sobre', 'imoveis', 'avaliacoes', 'contato'];
+
+  function atualizarPontos(){
+
+    let atual = 'topo';
+
+    secoes.forEach(id => {
+
+      const el = document.getElementById(id);
+
+      if(el && el.getBoundingClientRect().top <= window.innerHeight * 0.4){
+        atual = id;
+      }
+
+    });
+
+    pontos.forEach(ponto => {
+      ponto.classList.toggle('ativo', ponto.dataset.secao === atual);
+    });
+
+  }
+
+  window.addEventListener('scroll', atualizarPontos);
+  atualizarPontos();
+
+})();
+
+/* ==========================================================
+   3. AVALIAÇÕES
+   ========================================================== */
+
+(function(){
+
+  const formAvaliacao = document.getElementById('form-avaliacao');
+
+  if(!formAvaliacao) return;
+
+  const CHAVE = 'pg_avaliacoes';
+  const estrelas = Array.from(document.querySelectorAll('.estrela'));
+  const textoEstrelas = document.getElementById('estrelas-texto');
+  const muralLista = document.getElementById('mural-lista');
+  const mediaNota = document.getElementById('media-nota');
+  const mediaEstrelas = document.getElementById('media-estrelas');
+  const mediaTotal = document.getElementById('media-total');
+  const btnAvaliacao = document.getElementById('btn-avaliacao');
+
+  let nota = 0;
+
+  function pintarEstrelas(valor){
+    estrelas.forEach(estrela => {
+      const n = Number(estrela.dataset.nota);
+      estrela.classList.toggle('ativa', n <= valor);
+      estrela.setAttribute('aria-checked', String(n === valor));
+    });
+  }
+
+  estrelas.forEach(estrela => {
+
+    estrela.addEventListener('click', () => {
+
+      nota = Number(estrela.dataset.nota);
+      pintarEstrelas(nota);
+
+      const rotulos = {
+        1: 'Muito ruim',
+        2: 'Ruim',
+        3: 'Regular',
+        4: 'Bom',
+        5: 'Excelente'
+      };
+
+      textoEstrelas.textContent = rotulos[nota];
+      textoEstrelas.style.color = '#999';
+
+    });
+
+    estrela.addEventListener('mouseenter', () => pintarEstrelas(Number(estrela.dataset.nota)));
+
+  });
+
+  document.getElementById('estrelas').addEventListener('mouseleave', () => pintarEstrelas(nota));
+
+  function carregar(){
+
+    try{
+      return JSON.parse(localStorage.getItem(CHAVE)) || [];
+    }catch(e){
+      return [];
+    }
+
+  }
+
+  function salvar(lista){
+
+    try{
+      localStorage.setItem(CHAVE, JSON.stringify(lista));
+    }catch(e){}
+
+  }
+
+  function estrelasTexto(quantidade){
+    return '★'.repeat(quantidade) + '☆'.repeat(5 - quantidade);
+  }
+
+  function renderizar(){
+
+    const lista = carregar();
+
+    if(!lista.length){
+      muralLista.innerHTML = '<p class="mural-vazio">Ainda não há avaliações. Seja o primeiro a contar como foi seu atendimento.</p>';
+      mediaNota.textContent = '—';
+      mediaEstrelas.textContent = '';
+      mediaTotal.textContent = 'nenhuma avaliação ainda';
+      return;
+    }
+
+    const soma = lista.reduce((acc, item) => acc + item.nota, 0);
+    const media = soma / lista.length;
+
+    mediaNota.textContent = media.toFixed(1).replace('.', ',');
+    mediaEstrelas.textContent = estrelasTexto(Math.round(media));
+    mediaTotal.textContent = lista.length === 1
+      ? '1 avaliação'
+      : lista.length + ' avaliações';
+
+    muralLista.innerHTML = '';
+
+    lista.slice().reverse().forEach(item => {
+
+      const div = document.createElement('div');
+      div.className = 'mural-item';
+
+      const nome = document.createElement('strong');
+      nome.textContent = item.nome;
+
+      const notaEl = document.createElement('span');
+      notaEl.className = 'mural-item-estrelas';
+      notaEl.textContent = estrelasTexto(item.nota);
+
+      const topo = document.createElement('div');
+      topo.className = 'mural-item-topo';
+      topo.appendChild(nome);
+      topo.appendChild(notaEl);
+
+      div.appendChild(topo);
+
+      if(item.comentario){
+        const p = document.createElement('p');
+        p.textContent = item.comentario;
+        div.appendChild(p);
+      }
+
+      if(item.corretor){
+        const corretor = document.createElement('span');
+        corretor.className = 'mural-corretor';
+        corretor.textContent = 'Corretor: ' + item.corretor;
+        div.appendChild(corretor);
+      }
+
+      muralLista.appendChild(div);
+
+    });
+
+  }
+
+  formAvaliacao.addEventListener('submit', e => {
+
+    e.preventDefault();
+
+    const nome = document.getElementById('avaliacao-nome').value.trim();
+    const comentario = document.getElementById('avaliacao-comentario').value.trim();
+    const corretor = document.getElementById('avaliacao-corretor').value;
+
+    if(!nome || nota === 0){
+      textoEstrelas.textContent = nota === 0
+        ? 'Escolha uma nota antes de enviar'
+        : 'Informe seu nome';
+      textoEstrelas.style.color = '#c0392b';
+      return;
+    }
+
+    btnAvaliacao.disabled = true;
+    btnAvaliacao.textContent = 'Enviando...';
+
+    setTimeout(() => {
+
+      const lista = carregar();
+
+      lista.push({
+        nome: nome,
+        nota: nota,
+        comentario: comentario,
+        corretor: corretor,
+        data: new Date().toISOString()
+      });
+
+      salvar(lista);
+      renderizar();
+
+      formAvaliacao.reset();
+      nota = 0;
+      pintarEstrelas(0);
+      textoEstrelas.textContent = 'Avaliação enviada. Obrigado!';
+      textoEstrelas.style.color = '#2e7d32';
+
+      btnAvaliacao.disabled = false;
+      btnAvaliacao.textContent = 'Enviar avaliação';
+
+    }, 800);
+
+  });
+
+  renderizar();
+
+})();
+
+/* ==========================================================
+   4. ACESSIBILIDADE
+   ========================================================== */
+
+(function(){
+
+  'use strict';
+
+  const CHAVE = 'pg_a11y';
+  const USAR_VLIBRAS = true;
+  const MAX_FONTE = 4;
+
+  const html = document.documentElement;
+
+  const padrao = {
+    fonte:0,
+    contraste:false,
+    escuro:false,
+    cinza:false,
+    cursor:false,
+    links:false,
+    legivel:false,
+    espaco:false,
+    semAnim:false
+  };
+
+  let estado = Object.assign({}, padrao);
+
+  try{
+    const salvo = JSON.parse(localStorage.getItem(CHAVE));
+    if(salvo && typeof salvo === 'object'){
+      estado = Object.assign({}, padrao, salvo);
+    }
+  }catch(e){}
+
+  const widget = document.createElement('div');
+  widget.className = 'a11y-widget';
+
+  widget.innerHTML = `
+    <div class="a11y-panel" id="a11y-panel" role="dialog"
+         aria-label="Menu de acessibilidade">
+
+      <div class="a11y-topo">
+        <h2><i class="fas fa-universal-access" aria-hidden="true"></i> Acessibilidade</h2>
+        <button class="a11y-fechar" id="a11y-fechar" aria-label="Fechar menu">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="a11y-grupo">
+        <span class="a11y-rotulo">Tamanho do texto</span>
+        <div class="a11y-fonte-ctrl">
+          <button data-fonte="menos" aria-label="Diminuir texto">A−</button>
+          <span id="a11y-nivel" aria-live="polite">100%</span>
+          <button data-fonte="mais" aria-label="Aumentar texto">A+</button>
+        </div>
+      </div>
+
+      <div class="a11y-grupo">
+        <button class="a11y-item" data-acao="contraste" aria-pressed="false">
+          <span><i class="fas fa-circle-half-stroke" aria-hidden="true"></i> Alto contraste</span>
+        </button>
+        <button class="a11y-item" data-acao="escuro" aria-pressed="false">
+          <span><i class="fas fa-moon" aria-hidden="true"></i> Tema escuro</span>
+        </button>
+        <button class="a11y-item" data-acao="cursor" aria-pressed="false">
+          <span><i class="fas fa-arrow-pointer" aria-hidden="true"></i> Cursor ampliado</span>
+        </button>
+        <button class="a11y-item" data-acao="legivel" aria-pressed="false">
+          <span><i class="fas fa-font" aria-hidden="true"></i> Fonte legível</span>
+        </button>
+        <button class="a11y-item" data-acao="espaco" aria-pressed="false">
+          <span><i class="fas fa-text-height" aria-hidden="true"></i> Espaçamento de texto</span>
+        </button>
+        <button class="a11y-item" data-acao="links" aria-pressed="false">
+          <span><i class="fas fa-link" aria-hidden="true"></i> Sublinhar links</span>
+        </button>
+        <button class="a11y-item" data-acao="cinza" aria-pressed="false">
+          <span><i class="fas fa-droplet" aria-hidden="true"></i> Escala de cinza</span>
+        </button>
+        <button class="a11y-item" data-acao="semAnim" aria-pressed="false">
+          <span><i class="fas fa-pause" aria-hidden="true"></i> Pausar animações</span>
+        </button>
+      </div>
+
+      <button class="a11y-reset" id="a11y-reset">Restaurar padrão</button>
+
+      <div class="a11y-atalhos">
+        <span class="a11y-rotulo">Atalhos de teclado</span>
+        <dl>
+          <dt>Alt + A</dt><dd>Abrir e fechar menu</dd>
+          <dt>Alt + 2</dt><dd>Aumentar texto</dd>
+          <dt>Alt + 3</dt><dd>Diminuir texto</dd>
+          <dt>Alt + 4</dt><dd>Restaurar texto</dd>
+          <dt>Alt + 5</dt><dd>Alto contraste</dd>
+          <dt>Alt + 6</dt><dd>Tema escuro</dd>
+          <dt>Alt + 7</dt><dd>Cursor ampliado</dd>
+          <dt>Tab</dt><dd>Ir ao conteúdo</dd>
+        </dl>
+      </div>
+
+    </div>
+
+    <button class="a11y-toggle" id="a11y-toggle"
+            aria-expanded="false" aria-controls="a11y-panel"
+            aria-label="Abrir menu de acessibilidade">
+      <i class="fas fa-universal-access" aria-hidden="true"></i>
+    </button>
+  `;
+
+  document.body.appendChild(widget);
+
+  const painel = document.getElementById('a11y-panel');
+  const botao = document.getElementById('a11y-toggle');
+  const fechar = document.getElementById('a11y-fechar');
+  const nivel = document.getElementById('a11y-nivel');
+  const btnMenos = painel.querySelector('[data-fonte="menos"]');
+  const btnMais = painel.querySelector('[data-fonte="mais"]');
+
+  function aplicar(){
+
+    for(let i = 1; i <= MAX_FONTE; i++){
+      html.classList.toggle('a11y-f' + i, estado.fonte === i);
+    }
+
+    html.classList.toggle('a11y-contraste', estado.contraste);
+    html.classList.toggle('a11y-escuro', estado.escuro);
+    html.classList.toggle('a11y-cinza', estado.cinza);
+    html.classList.toggle('a11y-cursor', estado.cursor);
+    html.classList.toggle('a11y-links', estado.links);
+    html.classList.toggle('a11y-legivel', estado.legivel);
+    html.classList.toggle('a11y-espaco', estado.espaco);
+    html.classList.toggle('a11y-sem-anim', estado.semAnim);
+
+    painel.querySelectorAll('[data-acao]').forEach(el => {
+      el.setAttribute('aria-pressed', String(!!estado[el.dataset.acao]));
+    });
+
+    const pct = Math.round(100 + estado.fonte * 12.5);
+    nivel.textContent = pct + '%';
+
+    btnMenos.disabled = estado.fonte === 0;
+    btnMais.disabled = estado.fonte === MAX_FONTE;
+
+    try{
+      localStorage.setItem(CHAVE, JSON.stringify(estado));
+    }catch(e){}
+
+  }
+
+  function abrirPainel(){
+    painel.classList.add('aberto');
+    botao.setAttribute('aria-expanded', 'true');
+    botao.setAttribute('aria-label', 'Fechar menu de acessibilidade');
+    setTimeout(() => fechar.focus(), 200);
+  }
+
+  function fecharPainel(){
+    painel.classList.remove('aberto');
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-label', 'Abrir menu de acessibilidade');
+  }
+
+  botao.addEventListener('click', () => {
+    painel.classList.contains('aberto') ? fecharPainel() : abrirPainel();
+  });
+
+  fechar.addEventListener('click', () => {
+    fecharPainel();
+    botao.focus();
+  });
+
+  document.addEventListener('click', e => {
+    if(painel.classList.contains('aberto') && !widget.contains(e.target)){
+      fecharPainel();
+    }
+  });
+
+  painel.querySelectorAll('[data-acao]').forEach(el => {
+    el.addEventListener('click', () => {
+      estado[el.dataset.acao] = !estado[el.dataset.acao];
+      aplicar();
+    });
+  });
+
+  function maisFonte(){
+    if(estado.fonte < MAX_FONTE) estado.fonte++;
+    aplicar();
+  }
+
+  function menosFonte(){
+    if(estado.fonte > 0) estado.fonte--;
+    aplicar();
+  }
+
+  btnMais.addEventListener('click', maisFonte);
+  btnMenos.addEventListener('click', menosFonte);
+
+  document.getElementById('a11y-reset').addEventListener('click', () => {
+    estado = Object.assign({}, padrao);
+    aplicar();
+  });
+
+  document.addEventListener('keydown', e => {
+
+    if(e.key === 'Escape' && painel.classList.contains('aberto')){
+      fecharPainel();
+      botao.focus();
+      return;
+    }
+
+    if(!e.altKey) return;
+
+    const tecla = e.key.toLowerCase();
+
+    if(tecla === 'a'){
+      e.preventDefault();
+      painel.classList.contains('aberto') ? fecharPainel() : abrirPainel();
+      return;
+    }
+
+    if(tecla === '2'){ e.preventDefault(); maisFonte(); }
+    if(tecla === '3'){ e.preventDefault(); menosFonte(); }
+
+    if(tecla === '4'){
+      e.preventDefault();
+      estado.fonte = 0;
+      aplicar();
+    }
+
+    if(tecla === '5'){
+      e.preventDefault();
+      estado.contraste = !estado.contraste;
+      aplicar();
+    }
+
+    if(tecla === '6'){
+      e.preventDefault();
+      estado.escuro = !estado.escuro;
+      aplicar();
+    }
+
+    if(tecla === '7'){
+      e.preventDefault();
+      estado.cursor = !estado.cursor;
+      aplicar();
+    }
+
+  });
+
+  aplicar();
+
+  if(USAR_VLIBRAS && !document.querySelector('[vw]')){
+
+    const container = document.createElement('div');
+    container.setAttribute('vw', '');
+    container.className = 'enabled';
+    container.innerHTML =
+      '<div vw-access-button class="active"></div>' +
+      '<div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+
+    document.body.appendChild(container);
+
+    const script = document.createElement('script');
+    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.onload = function(){
+      try{
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+      }catch(e){}
+    };
+
+    document.body.appendChild(script);
+
+  }
+
+})();
+
+</script>
 
 </body>
 </html>
