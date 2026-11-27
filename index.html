@@ -17,601 +17,700 @@
 <style>
 
 *{
- margin:0;
- padding:0;
- box-sizing:border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 html{
- scroll-behavior:smooth;
+  scroll-behavior:smooth;
 }
 
 body{
- font-family:'Montserrat',sans-serif;
- background:#F8F6F2;
- color:#3f3f3f;
- overflow-x:hidden;
+  font-family:'Montserrat',sans-serif;
+  background:#F8F6F2;
+  color:#3f3f3f;
+  overflow-x:hidden;
 }
 
 :root{
-
- --wine:#5C0B1A;
- --wine-light:#7A1227;
- --wine-soft:#B35A6B;
-
+  --wine:#5C0B1A;
+  --wine-light:#7A1227;
+  --wine-soft:#B35A6B;
 }
 
 .container{
- width:min(1400px,92%);
- margin:auto;
+  width:min(1400px,92%);
+  margin:auto;
 }
 
 h1,h2,h3,h4{
- font-family:'Cormorant Garamond',serif;
- font-weight:400;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
 }
 
 /* HEADER */
 
 header{
-
- height:100vh;
-
- background:
- linear-gradient(rgba(15,0,5,.78),rgba(0,0,0,.62)),
- url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop');
-
- background-size:cover;
- background-position:center;
-
- color:white;
-
+  height:100vh;
+  background:
+  linear-gradient(rgba(15,0,5,.78),rgba(0,0,0,.62)),
+  url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  color:white;
 }
 
 /* NAVBAR */
 
 .navbar{
-
- position:fixed;
- width:100%;
- top:0;
- left:0;
-
- z-index:999;
-
- padding:28px 0;
-
- transition:.4s;
-
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:999;
+  padding:28px 0;
+  transition:.4s;
 }
 
 .navbar.scrolled{
-
- background:rgba(8,8,8,.82);
-
- backdrop-filter:blur(14px);
-
+  background:rgba(8,8,8,.82);
+  backdrop-filter:blur(14px);
 }
 
 .nav-wrapper{
-
- display:flex;
- align-items:center;
- justify-content:space-between;
-
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .logo{
-
- display:flex;
- align-items:center;
- gap:18px;
-
+  display:flex;
+  align-items:center;
+  gap:18px;
+  text-decoration:none;
+  color:white;
 }
 
 .logo-symbol{
-
- width:58px;
- height:58px;
-
- border:1px solid rgba(179,90,107,.4);
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- color:var(--wine-soft);
-
- font-size:1.5rem;
-
+  width:58px;
+  height:58px;
+  border:1px solid rgba(179,90,107,.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--wine-soft);
+  font-size:1.5rem;
 }
 
 .logo-text strong{
-
- font-size:1.5rem;
- letter-spacing:2px;
-
+  font-size:1.5rem;
+  letter-spacing:2px;
 }
 
 .logo-text span{
-
- font-size:.7rem;
- letter-spacing:5px;
-
- text-transform:uppercase;
-
- color:rgba(255,255,255,.65);
-
+  font-size:.7rem;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.65);
+  display:block;
 }
 
 .nav-links{
-
- display:flex;
- gap:40px;
-
+  display:flex;
+  align-items:center;
+  gap:40px;
 }
 
 .nav-links a{
+  text-decoration:none;
+  color:white;
+  text-transform:uppercase;
+  font-size:.8rem;
+  letter-spacing:2px;
+}
 
- text-decoration:none;
- color:white;
+/* NOVO: BOTÃO DE CADASTRO NA NAVBAR */
 
- text-transform:uppercase;
+.nav-links .nav-cta{
+  padding:13px 26px;
+  border:1px solid rgba(179,90,107,.45);
+  color:var(--wine-soft);
+  transition:.4s;
+}
 
- font-size:.8rem;
-
- letter-spacing:2px;
-
+.nav-links .nav-cta:hover{
+  background:rgba(179,90,107,.18);
 }
 
 .nav-contact{
-
- width:46px;
- height:46px;
-
- border-radius:50%;
-
- border:1px solid rgba(179,90,107,.25);
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- color:var(--wine-soft);
-
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid rgba(179,90,107,.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--wine-soft);
 }
 
 /* HERO */
 
 .hero{
-
- height:100%;
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- text-align:center;
-
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
 .hero-content{
-
- max-width:1000px;
- padding:0 20px;
-
+  max-width:1000px;
+  padding:0 20px;
 }
 
 .hero-sub{
-
- color:var(--wine-soft);
-
- letter-spacing:6px;
-
- text-transform:uppercase;
-
- margin-bottom:25px;
-
+  color:var(--wine-soft);
+  letter-spacing:6px;
+  text-transform:uppercase;
+  margin-bottom:25px;
 }
 
 .hero h1{
-
- font-size:6rem;
-
- line-height:1;
-
- margin-bottom:30px;
-
+  font-size:6rem;
+  line-height:1;
+  margin-bottom:30px;
 }
 
 .hero h1 strong{
- color:var(--wine-soft);
+  color:var(--wine-soft);
 }
 
 .hero p{
-
- line-height:2;
-
- max-width:760px;
-
- margin:auto;
-
- color:rgba(255,255,255,.85);
-
+  line-height:2;
+  max-width:760px;
+  margin:auto;
+  color:rgba(255,255,255,.85);
 }
 
 .hero-buttons{
-
- margin-top:45px;
-
- display:flex;
- justify-content:center;
- gap:20px;
-
- flex-wrap:wrap;
-
+  margin-top:45px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
 .btn{
-
- padding:18px 38px;
-
- text-decoration:none;
-
- text-transform:uppercase;
-
- letter-spacing:2px;
-
- font-size:.8rem;
-
- transition:.4s;
-
+  padding:18px 38px;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:.8rem;
+  transition:.4s;
 }
 
 .btn-primary{
-
- background:
- linear-gradient(
- 135deg,
- var(--wine),
- var(--wine-light)
- );
-
- color:white;
-
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:white;
 }
 
 .btn-primary:hover{
- transform:translateY(-4px);
+  transform:translateY(-4px);
 }
 
 .btn-outline{
+  border:1px solid rgba(255,255,255,.2);
+  color:white;
+}
 
- border:1px solid rgba(255,255,255,.2);
-
- color:white;
-
+.btn-outline:hover{
+  background:rgba(255,255,255,.08);
 }
 
 /* SECTIONS */
 
 section{
- padding:120px 0;
+  padding:120px 0;
 }
 
 .section-top{
-
- text-align:center;
-
- margin-bottom:70px;
-
+  text-align:center;
+  margin-bottom:70px;
 }
 
 .section-top span{
-
- color:var(--wine-soft);
-
- letter-spacing:5px;
-
- text-transform:uppercase;
-
- font-size:.8rem;
-
+  color:var(--wine-soft);
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:.8rem;
 }
 
 .section-top h2{
-
- font-size:4rem;
-
- margin-top:15px;
-
+  font-size:4rem;
+  margin-top:15px;
 }
 
 /* SOBRE */
 
 .about-grid{
-
- display:grid;
-
- grid-template-columns:1fr 1fr;
-
- gap:70px;
-
- align-items:center;
-
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
 }
 
 .about-image{
-
- height:600px;
-
- overflow:hidden;
-
+  height:600px;
+  overflow:hidden;
 }
 
 .about-image img{
-
- width:100%;
- height:100%;
-
- object-fit:cover;
-
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
 .about-text h3{
-
- font-size:3rem;
-
- margin-bottom:25px;
-
+  font-size:3rem;
+  margin-bottom:25px;
 }
 
 .about-text p{
-
- line-height:2;
-
- margin-bottom:25px;
-
+  line-height:2;
+  margin-bottom:25px;
 }
 
 /* IMÓVEIS */
 
 .cards{
-
- display:grid;
-
- grid-template-columns:repeat(3,1fr);
-
- gap:35px;
-
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
 }
 
 .card{
-
- background:white;
-
- overflow:hidden;
-
- transition:.5s;
-
+  background:white;
+  overflow:hidden;
+  transition:.5s;
 }
 
 .card:hover{
-
- transform:translateY(-12px);
-
- box-shadow:0 25px 60px rgba(0,0,0,.12);
-
+  transform:translateY(-12px);
+  box-shadow:0 25px 60px rgba(0,0,0,.12);
 }
 
 .card-image{
-
- height:380px;
-
- overflow:hidden;
-
- position:relative;
-
+  height:380px;
+  overflow:hidden;
+  position:relative;
 }
 
 .card-image img{
-
- width:100%;
- height:100%;
-
- object-fit:cover;
-
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
 .badge{
-
- position:absolute;
-
- top:20px;
- left:20px;
-
- background:
- linear-gradient(
- 135deg,
- var(--wine),
- var(--wine-light)
- );
-
- color:white;
-
- padding:10px 18px;
-
- font-size:.7rem;
-
- letter-spacing:3px;
-
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:white;
+  padding:10px 18px;
+  font-size:.7rem;
+  letter-spacing:3px;
 }
 
 .card-content{
-
- padding:35px;
-
+  padding:35px;
 }
 
 .card-content h3{
-
- font-size:2rem;
-
- margin-bottom:10px;
-
+  font-size:2rem;
+  margin-bottom:10px;
 }
 
 .location{
-
- color:var(--wine-soft);
-
- text-transform:uppercase;
-
- letter-spacing:2px;
-
- margin-bottom:18px;
-
- font-size:.8rem;
-
+  color:var(--wine-soft);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:18px;
+  font-size:.8rem;
 }
 
 .card-content p{
-
- line-height:1.9;
-
- margin-bottom:25px;
-
+  line-height:1.9;
+  margin-bottom:25px;
 }
 
 .details{
-
- display:flex;
-
- justify-content:space-between;
-
- border-top:1px solid #eee;
-
- padding-top:20px;
-
- color:#777;
-
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #eee;
+  padding-top:20px;
+  color:#777;
 }
 
 /* BOTÃO CATÁLOGO */
 
 .more-properties-wrapper{
-
- display:flex;
- justify-content:center;
-
- margin-top:60px;
-
+  display:flex;
+  justify-content:center;
+  margin-top:60px;
 }
 
 .more-properties-btn{
-
- background:
- linear-gradient(
- 135deg,
- var(--wine),
- var(--wine-light)
- );
-
- color:white;
-
- padding:18px 40px;
-
- text-decoration:none;
-
- text-transform:uppercase;
-
- letter-spacing:2px;
-
- transition:.4s;
-
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:white;
+  padding:18px 40px;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  transition:.4s;
 }
 
 .more-properties-btn:hover{
-
- transform:
- translateY(-4px)
- scale(1.02);
-
+  transform:translateY(-4px) scale(1.02);
 }
 
 /* FOOTER */
 
 footer{
-
- background:#080808;
-
- padding:55px 0;
-
+  background:#080808;
+  padding:55px 0;
 }
 
 .footer-content{
-
- display:flex;
-
- justify-content:space-between;
-
- align-items:center;
-
- color:rgba(255,255,255,.5);
-
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:rgba(255,255,255,.5);
 }
 
 .socials{
-
- display:flex;
- gap:18px;
-
+  display:flex;
+  gap:18px;
 }
 
 .socials a{
-
- width:45px;
- height:45px;
-
- border:1px solid rgba(179,90,107,.2);
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- color:var(--wine-soft);
-
- text-decoration:none;
-
+  width:45px;
+  height:45px;
+  border:1px solid rgba(179,90,107,.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--wine-soft);
+  text-decoration:none;
 }
+
+/* ===== NOVO: MODAL DE CADASTRO ===== */
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+
+  background:rgba(8,2,5,.84);
+  backdrop-filter:blur(10px);
+
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .4s, visibility .4s;
+
+  overflow-y:auto;
+}
+
+.modal-overlay.open{
+  opacity:1;
+  visibility:visible;
+}
+
+.modal-box{
+  position:relative;
+  width:100%;
+  max-width:520px;
+
+  background:rgba(12,8,9,.97);
+  border:1px solid rgba(179,90,107,.28);
+
+  padding:55px 45px;
+  color:white;
+
+  max-height:92vh;
+  overflow-y:auto;
+
+  transform:translateY(26px);
+  transition:transform .45s;
+}
+
+.modal-overlay.open .modal-box{
+  transform:translateY(0);
+}
+
+.modal-close{
+  position:absolute;
+  top:16px;
+  right:16px;
+
+  width:42px;
+  height:42px;
+
+  background:none;
+  border:1px solid rgba(179,90,107,.25);
+
+  color:var(--wine-soft);
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  transition:.35s;
+}
+
+.modal-close:hover{
+  background:rgba(179,90,107,.18);
+}
+
+.eyebrow{
+  display:block;
+  color:var(--wine-soft);
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:.72rem;
+  margin-bottom:18px;
+}
+
+.modal-box h2{
+  font-size:2.8rem;
+  line-height:1.1;
+  margin-bottom:15px;
+}
+
+.modal-sub{
+  color:rgba(255,255,255,.65);
+  line-height:1.9;
+  font-size:.88rem;
+  margin-bottom:36px;
+}
+
+.field{
+  margin-bottom:22px;
+}
+
+.field label{
+  display:block;
+  font-size:.7rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+  margin-bottom:10px;
+}
+
+.field input{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid rgba(255,255,255,.2);
+  padding:10px 0;
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:.92rem;
+  transition:.3s;
+}
+
+.field input::placeholder{
+  color:rgba(255,255,255,.3);
+}
+
+.field input:focus{
+  outline:none;
+  border-bottom-color:var(--wine-soft);
+}
+
+.field.invalid input{
+  border-bottom-color:#e06a6a;
+}
+
+.field .error{
+  display:block;
+  min-height:14px;
+  margin-top:8px;
+  font-size:.72rem;
+  color:#e08a8a;
+}
+
+.password-wrap{
+  position:relative;
+}
+
+.password-wrap input{
+  padding-right:40px;
+}
+
+.toggle-pass{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:none;
+  color:rgba(255,255,255,.45);
+  cursor:pointer;
+  font-size:.9rem;
+}
+
+.toggle-pass:hover{
+  color:var(--wine-soft);
+}
+
+.terms{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:6px 0 28px;
+  font-size:.78rem;
+  line-height:1.7;
+  color:rgba(255,255,255,.55);
+}
+
+.terms input{
+  margin-top:3px;
+  accent-color:var(--wine-light);
+}
+
+.terms a{
+  color:var(--wine-soft);
+  text-decoration:none;
+}
+
+.btn-submit{
+  width:100%;
+  padding:18px;
+  border:none;
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:.8rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn-submit:hover{
+  transform:translateY(-3px);
+}
+
+.btn-submit:disabled{
+  opacity:.6;
+  cursor:wait;
+  transform:none;
+}
+
+.modal-alt{
+  margin-top:26px;
+  text-align:center;
+  font-size:.8rem;
+  color:rgba(255,255,255,.55);
+}
+
+.modal-alt a{
+  color:var(--wine-soft);
+  text-decoration:none;
+}
+
+/* SUCESSO DENTRO DO MODAL */
+
+.modal-success{
+  display:none;
+  text-align:center;
+  padding:20px 0;
+}
+
+.modal-success i{
+  display:block;
+  font-size:2.4rem;
+  color:var(--wine-soft);
+  margin-bottom:22px;
+}
+
+.modal-success h2{
+  font-size:2rem;
+  margin-bottom:14px;
+}
+
+.modal-success p{
+  color:rgba(255,255,255,.65);
+  line-height:1.9;
+  font-size:.88rem;
+  margin-bottom:30px;
+}
+
+.btn-modal-fechar{
+  padding:16px 34px;
+  background:none;
+  border:1px solid rgba(255,255,255,.25);
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:.78rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn-modal-fechar:hover{
+  background:rgba(179,90,107,.2);
+}
+
+/* ===== FIM DO MODAL ===== */
 
 /* RESPONSIVO */
 
 @media(max-width:1100px){
 
- .cards{
- grid-template-columns:1fr 1fr;
- }
+  .cards{
+    grid-template-columns:1fr 1fr;
+  }
 
- .about-grid{
- grid-template-columns:1fr;
- }
+  .about-grid{
+    grid-template-columns:1fr;
+  }
 
 }
 
 @media(max-width:768px){
 
- .nav-links{
- display:none;
- }
+  .nav-links{
+    display:none;
+  }
 
- .cards{
- grid-template-columns:1fr;
- }
+  .cards{
+    grid-template-columns:1fr;
+  }
 
- .hero h1{
- font-size:3rem;
- }
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .section-top h2{
+    font-size:2.6rem;
+  }
+
+  .modal-box{
+    padding:45px 25px;
+  }
+
+  .modal-box h2{
+    font-size:2.1rem;
+  }
 
 }
 
@@ -626,7 +725,7 @@ footer{
 
 <div class="container nav-wrapper">
 
-<div class="logo">
+<a href="index.html" class="logo">
 
 <div class="logo-symbol">
 PG
@@ -637,13 +736,16 @@ PG
 <span>Gestão Imobiliária</span>
 </div>
 
-</div>
+</a>
 
 <div class="nav-links">
 
 <a href="#sobre">Sobre</a>
 <a href="#imoveis">Imóveis</a>
 <a href="#contato">Contato</a>
+
+<!-- NOVO: abre o modal -->
+<a href="#" class="nav-cta" data-abrir-cadastro>Criar conta</a>
 
 </div>
 
@@ -682,6 +784,11 @@ Conheça os imóveis
 Agendar visita
 </a>
 
+<!-- NOVO: segundo ponto de abertura do modal -->
+<a href="#" class="btn btn-outline" data-abrir-cadastro>
+Criar conta
+</a>
+
 </div>
 
 </div>
@@ -708,7 +815,7 @@ Agendar visita
 
 <div class="about-image">
 
-<img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2070&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2070&auto=format&fit=crop" alt="Interior de residência de alto padrão">
 
 </div>
 
@@ -758,7 +865,7 @@ Fale conosco
 
 <div class="card-image">
 
-<img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" alt="Residência Unique">
 
 <div class="badge">
 LANÇAMENTO
@@ -794,7 +901,7 @@ Arquitetura contemporânea com vista privilegiada para o Lago Paranoá.
 
 <div class="card-image">
 
-<img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070&auto=format&fit=crop" alt="Penthouse Vista Livre">
 
 <div class="badge">
 COBERTURA
@@ -830,7 +937,7 @@ Cobertura duplex sofisticada com terraço panorâmico e elevador privativo.
 
 <div class="card-image">
 
-<img src="https://images.unsplash.com/photo-1575517111476-4f6c2e8b4b5a?q=80&w=2070&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1575517111476-4f6c2e8b4b5a?q=80&w=2070&auto=format&fit=crop" alt="Mansão Jardim Secreto">
 
 <div class="badge">
 EXCLUSIVO
@@ -914,21 +1021,338 @@ Veja mais imóveis
 
 </footer>
 
+<!-- ===== NOVO: MODAL DE CADASTRO ===== -->
+
+<div class="modal-overlay" id="modal-cadastro" aria-hidden="true">
+
+<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+<button class="modal-close" id="fechar-modal" aria-label="Fechar">
+<i class="fas fa-times"></i>
+</button>
+
+<div id="modal-form-area">
+
+<span class="eyebrow">Área do cliente</span>
+
+<h2 id="modal-titulo">Crie sua conta</h2>
+
+<p class="modal-sub">
+Tenha acesso antecipado a lançamentos exclusivos e acompanhe seus imóveis favoritos.
+</p>
+
+<form id="form-cadastro" novalidate>
+
+<div class="field" id="f-nome">
+<label for="nome">Nome completo</label>
+<input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+<span class="error"></span>
+</div>
+
+<div class="field" id="f-email">
+<label for="email">E-mail</label>
+<input type="email" id="email" placeholder="voce@email.com" autocomplete="email">
+<span class="error"></span>
+</div>
+
+<div class="field" id="f-telefone">
+<label for="telefone">Telefone (opcional)</label>
+<input type="tel" id="telefone" placeholder="(61) 99999-9999" autocomplete="tel">
+<span class="error"></span>
+</div>
+
+<div class="field" id="f-senha">
+<label for="senha">Senha</label>
+<div class="password-wrap">
+<input type="password" id="senha" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+<button type="button" class="toggle-pass" data-target="senha" aria-label="Mostrar senha">
+<i class="fas fa-eye"></i>
+</button>
+</div>
+<span class="error"></span>
+</div>
+
+<div class="field" id="f-confirma">
+<label for="confirma">Confirmar senha</label>
+<div class="password-wrap">
+<input type="password" id="confirma" placeholder="Repita a senha" autocomplete="new-password">
+<button type="button" class="toggle-pass" data-target="confirma" aria-label="Mostrar senha">
+<i class="fas fa-eye"></i>
+</button>
+</div>
+<span class="error"></span>
+</div>
+
+<label class="terms" id="f-termos">
+<input type="checkbox" id="termos">
+<span>
+Concordo com os <a href="#">termos de uso</a> e a
+<a href="#">política de privacidade</a>.
+</span>
+</label>
+
+<button type="submit" class="btn-submit" id="btn-enviar">
+Criar conta
+</button>
+
+</form>
+
+<p class="modal-alt">
+Já tem uma conta? <a href="login.html">Entrar</a>
+</p>
+
+</div>
+
+<div class="modal-success" id="modal-success">
+
+<i class="fas fa-check"></i>
+
+<h2>Conta criada</h2>
+
+<p>
+Tudo certo, <span id="nome-user"></span>. Seu cadastro foi registrado com sucesso.
+</p>
+
+<button class="btn-modal-fechar" id="fechar-sucesso">
+Continuar navegando
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===== FIM DO MODAL ===== -->
+
 <script>
+
+/* NAVBAR AO ROLAR */
 
 const navbar = document.getElementById('navbar');
 
 window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
 
- if(window.scrollY > 50){
+/* ===== ABRIR / FECHAR MODAL ===== */
 
- navbar.classList.add('scrolled');
+const modal = document.getElementById('modal-cadastro');
+const formArea = document.getElementById('modal-form-area');
+const successArea = document.getElementById('modal-success');
+const form = document.getElementById('form-cadastro');
+const btn = document.getElementById('btn-enviar');
+const termos = document.getElementById('termos');
+const termosField = document.getElementById('f-termos');
+const tel = document.getElementById('telefone');
 
- } else {
+let ultimoFoco = null;
 
- navbar.classList.remove('scrolled');
+function abrirModal(){
 
- }
+  ultimoFoco = document.activeElement;
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(() => document.getElementById('nome').focus(), 350);
+
+}
+
+function fecharModal(){
+
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+
+  document.body.style.overflow = '';
+
+  if(ultimoFoco) ultimoFoco.focus();
+
+}
+
+/* qualquer elemento com data-abrir-cadastro abre o modal */
+document.querySelectorAll('[data-abrir-cadastro]').forEach(el => {
+
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    abrirModal();
+  });
+
+});
+
+document.getElementById('fechar-modal').addEventListener('click', fecharModal);
+
+/* clique fora do card fecha */
+modal.addEventListener('click', e => {
+  if(e.target === modal) fecharModal();
+});
+
+/* ESC fecha */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && modal.classList.contains('open')) fecharModal();
+});
+
+/* fechar a partir da tela de sucesso e resetar */
+document.getElementById('fechar-sucesso').addEventListener('click', () => {
+
+  form.reset();
+
+  Object.keys(campos).forEach(chave => {
+    campos[chave].input.closest('.field').classList.remove('invalid');
+    campos[chave].input.closest('.field').querySelector('.error').textContent = '';
+  });
+
+  termosField.style.color = 'rgba(255,255,255,.55)';
+
+  btn.disabled = false;
+  btn.textContent = 'Criar conta';
+
+  successArea.style.display = 'none';
+  formArea.style.display = 'block';
+
+  fecharModal();
+
+});
+
+/* ===== MOSTRAR / OCULTAR SENHA ===== */
+
+document.querySelectorAll('.toggle-pass').forEach(botao => {
+
+  botao.addEventListener('click', () => {
+
+    const input = document.getElementById(botao.dataset.target);
+    const icon = botao.querySelector('i');
+    const visivel = input.type === 'text';
+
+    input.type = visivel ? 'password' : 'text';
+
+    icon.classList.toggle('fa-eye', visivel);
+    icon.classList.toggle('fa-eye-slash', !visivel);
+
+  });
+
+});
+
+/* ===== VALIDAÇÃO ===== */
+
+const campos = {
+  nome: {
+    input: document.getElementById('nome'),
+    regra: v => v.trim().length >= 3 || 'Informe seu nome completo.'
+  },
+  email: {
+    input: document.getElementById('email'),
+    regra: v => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) || 'Informe um e-mail válido.'
+  },
+  senha: {
+    input: document.getElementById('senha'),
+    regra: v => v.length >= 8 || 'A senha precisa ter ao menos 8 caracteres.'
+  },
+  confirma: {
+    input: document.getElementById('confirma'),
+    regra: v => v === document.getElementById('senha').value || 'As senhas não coincidem.'
+  }
+};
+
+function validarCampo(chave){
+
+  const { input, regra } = campos[chave];
+  const field = input.closest('.field');
+  const resultado = regra(input.value);
+
+  if(resultado === true){
+    field.classList.remove('invalid');
+    field.querySelector('.error').textContent = '';
+    return true;
+  }
+
+  field.classList.add('invalid');
+  field.querySelector('.error').textContent = resultado;
+  return false;
+
+}
+
+Object.keys(campos).forEach(chave => {
+
+  campos[chave].input.addEventListener('blur', () => validarCampo(chave));
+
+  campos[chave].input.addEventListener('input', () => {
+    if(campos[chave].input.closest('.field').classList.contains('invalid')){
+      validarCampo(chave);
+    }
+  });
+
+});
+
+/* ===== MÁSCARA DE TELEFONE ===== */
+
+tel.addEventListener('input', () => {
+
+  let v = tel.value.replace(/\D/g, '').slice(0, 11);
+
+  if(v.length > 6){
+    v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  } else if(v.length > 2){
+    v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+  } else if(v.length > 0){
+    v = `(${v}`;
+  }
+
+  tel.value = v;
+
+});
+
+/* ===== ENVIO SIMULADO ===== */
+
+form.addEventListener('submit', e => {
+
+  e.preventDefault();
+
+  let valido = true;
+
+  Object.keys(campos).forEach(chave => {
+    if(!validarCampo(chave)) valido = false;
+  });
+
+  if(!termos.checked){
+    termosField.style.color = '#e08a8a';
+    valido = false;
+  } else {
+    termosField.style.color = 'rgba(255,255,255,.55)';
+  }
+
+  if(!valido) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Criando conta...';
+
+  setTimeout(() => {
+
+    const usuario = {
+      nome: campos.nome.input.value.trim(),
+      email: campos.email.input.value.trim().toLowerCase(),
+      telefone: tel.value.trim(),
+      criadoEm: new Date().toISOString()
+    };
+
+    try{
+      localStorage.setItem('pg_usuario', JSON.stringify(usuario));
+      localStorage.setItem('pg_sessao', JSON.stringify({
+        nome: usuario.nome,
+        email: usuario.email,
+        desde: usuario.criadoEm
+      }));
+    }catch(err){}
+
+    formArea.style.display = 'none';
+
+    document.getElementById('nome-user').textContent = usuario.nome.split(' ')[0];
+
+    successArea.style.display = 'block';
+
+  }, 1100);
 
 });
 
