@@ -637,75 +637,6 @@ footer{
   background:rgba(179,90,107,.2);
 }
 
-.nav-lateral{
-  position:fixed;
-  right:26px;
-  top:50%;
-  transform:translateY(-50%);
-  z-index:900;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-
-.nav-ponto{
-  position:relative;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  border:1px solid rgba(179,90,107,.35);
-  background:rgba(8,8,8,.55);
-  backdrop-filter:blur(8px);
-  color:rgba(255,255,255,.6);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  font-size:.72rem;
-  transition:.35s;
-}
-
-.nav-ponto span{
-  position:absolute;
-  right:52px;
-  white-space:nowrap;
-  padding:7px 12px;
-  background:#14100f;
-  border:1px solid rgba(179,90,107,.35);
-  color:#fff;
-  font-size:.68rem;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  opacity:0;
-  visibility:hidden;
-  transform:translateX(6px);
-  transition:.3s;
-}
-
-.nav-ponto:hover span,
-.nav-ponto:focus-visible span{
-  opacity:1;
-  visibility:visible;
-  transform:translateX(0);
-}
-
-.nav-ponto:hover{
-  border-color:var(--wine-soft);
-  color:#fff;
-}
-
-.nav-ponto.ativo{
-  background:linear-gradient(135deg,var(--wine),var(--wine-light));
-  border-color:var(--wine-soft);
-  color:#fff;
-  box-shadow:0 0 0 4px rgba(179,90,107,.15);
-}
-
-.nav-ponto:focus-visible{
-  outline:3px solid #ffd400;
-  outline-offset:3px;
-}
-
 .carrossel{
   position:relative;
   padding:0 62px;
@@ -1582,21 +1513,6 @@ html.a11y-contraste .logo-symbol{
     font-size:2.1rem;
   }
 
-  .nav-lateral{
-    right:12px;
-    gap:10px;
-  }
-
-  .nav-ponto{
-    width:34px;
-    height:34px;
-    font-size:.62rem;
-  }
-
-  .nav-ponto span{
-    display:none;
-  }
-
   .carrossel{
     padding:0 46px;
   }
@@ -1633,10 +1549,6 @@ html.a11y-contraste .logo-symbol{
     width:50px;
     height:50px;
     font-size:1.15rem;
-  }
-
-  .nav-lateral{
-    display:none;
   }
 
 }
@@ -1691,35 +1603,6 @@ html body div[vw] .vw-plugin-top-wrapper{
 <body>
 
 <a href="#sobre" class="pular-nav">Ir para o conteúdo</a>
-
-<nav class="nav-lateral" id="nav-lateral" aria-label="Navegação por seções">
-
-<a href="#topo" class="nav-ponto ativo" data-secao="topo" aria-label="Início">
-<i class="fas fa-arrow-up" aria-hidden="true"></i>
-<span>Início</span>
-</a>
-
-<a href="#sobre" class="nav-ponto" data-secao="sobre" aria-label="Sobre nós">
-<i class="fas fa-arrow-down" aria-hidden="true"></i>
-<span>Sobre</span>
-</a>
-
-<a href="#imoveis" class="nav-ponto" data-secao="imoveis" aria-label="Imóveis">
-<i class="fas fa-arrow-down" aria-hidden="true"></i>
-<span>Imóveis</span>
-</a>
-
-<a href="#avaliacoes" class="nav-ponto" data-secao="avaliacoes" aria-label="Avaliações">
-<i class="fas fa-arrow-down" aria-hidden="true"></i>
-<span>Avaliações</span>
-</a>
-
-<a href="#contato" class="nav-ponto" data-secao="contato" aria-label="Contato">
-<i class="fas fa-arrow-down" aria-hidden="true"></i>
-<span>Contato</span>
-</a>
-
-</nav>
 
 <header id="topo">
 
@@ -2450,7 +2333,7 @@ form.addEventListener('submit', e => {
 });
 
 /* ==========================================================
-   2. CARROSSEL E NAVEGAÇÃO LATERAL
+   2. CARROSSEL
    ========================================================== */
 
 (function(){
@@ -2584,32 +2467,6 @@ form.addEventListener('submit', e => {
   if(document.fonts && document.fonts.ready){
     document.fonts.ready.then(atualizar);
   }
-
-  const pontos = document.querySelectorAll('.nav-ponto');
-  const secoes = ['topo', 'sobre', 'imoveis', 'avaliacoes', 'contato'];
-
-  function atualizarPontos(){
-
-    let atual = 'topo';
-
-    secoes.forEach(id => {
-
-      const el = document.getElementById(id);
-
-      if(el && el.getBoundingClientRect().top <= window.innerHeight * 0.4){
-        atual = id;
-      }
-
-    });
-
-    pontos.forEach(ponto => {
-      ponto.classList.toggle('ativo', ponto.dataset.secao === atual);
-    });
-
-  }
-
-  window.addEventListener('scroll', atualizarPontos);
-  atualizarPontos();
 
 })();
 
