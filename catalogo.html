@@ -4,289 +4,1611 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Catálogo | Plano Gestão</title>
+<title>Catálogo de imóveis — Plano Gestão Imobiliária</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
 
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
+:root{
+  --wine:#5C0B1A;
+  --wine-light:#7A1227;
+  --wine-soft:#C9748A;
+  --wine-ink:#8E2F42;
+  --bg:#F8F6F2;
+  --surface:#FFFFFF;
+  --campo-fundo:#F2EFE9;
+  --ink:#2E2E2E;
+  --ink-muted:#5F5F5F;
+  --border:#857A6E;
+  --divider:#E4DDD3;
+  --dot:#7A7A7A;
+  --dark:#14100F;
+  --gold:#C9A227;
+  --focus:#7A1227;
+  --erro:#B3261E;
+  --cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 24 24'%3E%3Cpath d='M4 1l14 12-6 1 4 8-3 1-4-8-4 5z' fill='%23000' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,auto;
+  --cursor-link:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 24 24'%3E%3Cpath d='M4 1l14 12-6 1 4 8-3 1-4-8-4 5z' fill='%238E2F42' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,pointer;
 }
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 
 body{
- font-family:'Montserrat',sans-serif;
- background:#F8F6F2;
+  font-family:'Montserrat',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
 }
 
-:root{
+.container{width:min(1400px,92%);margin:auto}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400}
 
- --wine:#5C0B1A;
- --wine-light:#7A1227;
- --wine-soft:#B35A6B;
+header,.modal-overlay,footer,.a11y-widget,.pagina-topo{--focus:#FFD400}
 
+html :is(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--focus) !important;
+  outline-offset:3px;
 }
 
-.container{
- width:min(1400px,92%);
- margin:auto;
+/* NAVBAR */
+
+.navbar{
+  position:fixed;inset:0 0 auto 0;
+  z-index:999;
+  padding:22px 0;
+  transition:.4s;
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(14px);
 }
 
-header{
+.nav-wrapper{display:flex;align-items:center;justify-content:space-between}
 
- height:420px;
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}
 
- background:
- linear-gradient(rgba(15,0,5,.8),rgba(0,0,0,.7)),
- url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop');
-
- background-size:cover;
- background-position:center;
-
- color:white;
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- text-align:center;
-
+.logo-symbol{
+  width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,116,138,.55);
+  color:var(--wine-soft);
+  font-size:1.35rem;
 }
 
-header h1{
-
- font-family:'Cormorant Garamond',serif;
-
- font-size:5rem;
-
+.logo-text strong{font-size:1.35rem;letter-spacing:2px}
+.logo-text span{
+  display:block;
+  font-size:.64rem;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,.8);
 }
 
-.catalog{
- padding:120px 0;
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{
+  color:#fff;text-decoration:none;
+  text-transform:uppercase;font-size:.75rem;letter-spacing:2px;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--wine-soft)}
+
+.nav-links .nav-cta{
+  padding:11px 22px;
+  border:1px solid rgba(201,116,138,.6);
+  color:var(--wine-soft);
+  transition:.4s;
+}
+.nav-links .nav-cta:hover{background:rgba(201,116,138,.2);color:#fff}
+
+/* TOPO DA PÁGINA */
+
+.pagina-topo{
+  padding:180px 0 70px;
+  text-align:center;
+  color:#fff;
+  background:
+    linear-gradient(rgba(15,0,5,.88),rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop')
+    center/cover;
 }
 
-.cards{
-
- display:grid;
-
- grid-template-columns:repeat(3,1fr);
-
- gap:35px;
-
+.pagina-topo span{
+  color:var(--wine-soft);
+  font-size:.78rem;font-weight:600;letter-spacing:5px;text-transform:uppercase;
 }
 
-.card{
-
- background:white;
-
- overflow:hidden;
-
+.pagina-topo h1{
+  font-size:4.5rem;
+  line-height:1.05;
+  margin:16px 0 20px;
 }
 
-.card-image{
+.pagina-topo h1 strong{color:var(--wine-soft)}
 
- height:380px;
-
- position:relative;
-
+.pagina-topo p{
+  max-width:640px;margin:auto;
+  line-height:1.9;
+  color:rgba(255,255,255,.9);
+  font-size:.95rem;
 }
 
-.card-image img{
+/* FILTROS E BUSCA */
 
- width:100%;
- height:100%;
+.catalogo{padding:80px 0 120px}
 
- object-fit:cover;
-
+.busca{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:30px;
 }
+
+.busca-campo{position:relative;width:min(440px,100%)}
+
+.busca-campo i{
+  position:absolute;
+  left:17px;top:50%;
+  transform:translateY(-50%);
+  color:var(--ink-muted);
+  font-size:.85rem;
+  pointer-events:none;
+}
+
+.busca-campo input{
+  width:100%;
+  padding:15px 18px 15px 46px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  font-size:.9rem;
+  transition:.25s;
+}
+
+.busca-campo input::placeholder{color:#7A7A7A}
+
+.busca-campo input:focus{
+  outline:none;
+  border-color:var(--wine);
+  box-shadow:0 0 0 3px rgba(92,11,26,.16);
+}
+
+.filtros{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:22px;
+}
+
+.filtro{
+  padding:11px 22px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-muted);
+  font-family:'Montserrat',sans-serif;
+  font-size:.74rem;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.filtro:hover{border-color:var(--wine);color:var(--wine)}
+
+.filtro[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  border-color:var(--wine);
+  color:#fff;
+}
+
+.resultado-info{
+  text-align:center;
+  font-size:.82rem;
+  color:var(--ink-muted);
+  margin-bottom:46px;
+}
+
+/* GRADE */
+
+.catalogo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+}
+
+.card{background:var(--surface);overflow:hidden;transition:.5s}
+.card:hover{transform:translateY(-10px);box-shadow:0 25px 60px rgba(0,0,0,.12)}
+.card[hidden]{display:none}
+
+.card-image{position:relative;height:320px;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover}
 
 .badge{
-
- position:absolute;
-
- top:20px;
- left:20px;
-
- background:
- linear-gradient(
- 135deg,
- var(--wine),
- var(--wine-light)
- );
-
- color:white;
-
- padding:10px 18px;
-
- font-size:.7rem;
-
- letter-spacing:3px;
-
+  position:absolute;top:18px;left:18px;
+  padding:9px 16px;
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:#fff;
+  font-size:.66rem;font-weight:600;letter-spacing:3px;
 }
 
-.card-content{
- padding:35px;
-}
-
-.card-content h3{
-
- font-family:'Cormorant Garamond',serif;
-
- font-size:2rem;
-
- margin-bottom:10px;
-
-}
+.card-content{padding:30px}
+.card-content h3{font-size:1.85rem;margin-bottom:8px;color:var(--ink)}
+.card-content p{line-height:1.85;margin-bottom:22px;font-size:.92rem}
 
 .location{
-
- color:var(--wine-soft);
-
- margin-bottom:18px;
-
- letter-spacing:2px;
-
- text-transform:uppercase;
-
- font-size:.8rem;
-
+  color:var(--wine-ink);
+  font-size:.74rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:14px;
 }
 
 .details{
-
- display:flex;
-
- justify-content:space-between;
-
- border-top:1px solid #eee;
-
- padding-top:20px;
-
- margin-top:20px;
-
+  display:flex;justify-content:space-between;
+  padding-top:18px;
+  border-top:1px solid var(--divider);
+  color:var(--ink-muted);
+  font-size:.86rem;
 }
 
-.back-btn{
-
- position:fixed;
-
- top:30px;
- left:30px;
-
- background:
- linear-gradient(
- 135deg,
- var(--wine),
- var(--wine-light)
- );
-
- color:white;
-
- padding:15px 24px;
-
- text-decoration:none;
-
- text-transform:uppercase;
-
- letter-spacing:2px;
-
- font-size:.75rem;
-
+.vazio{
+  grid-column:1/-1;
+  padding:80px 24px;
+  text-align:center;
+  border:1px dashed var(--border);
 }
+
+.vazio i{
+  display:block;
+  font-size:2.2rem;
+  color:var(--wine-ink);
+  margin-bottom:20px;
+}
+
+.vazio h3{font-size:1.8rem;margin-bottom:10px}
+.vazio p{color:var(--ink-muted);font-size:.9rem;line-height:1.8}
+
+/* CTA */
+
+.cta-catalogo{
+  padding:70px 0 100px;
+  text-align:center;
+  border-top:1px solid var(--divider);
+}
+
+.cta-catalogo h2{font-size:2.8rem;margin-bottom:14px}
+.cta-catalogo p{
+  max-width:540px;margin:0 auto 32px;
+  color:var(--ink-muted);line-height:1.9;font-size:.94rem;
+}
+
+.btn{
+  display:inline-block;
+  padding:17px 36px;
+  text-decoration:none;
+  text-transform:uppercase;font-size:.78rem;letter-spacing:2px;
+  transition:.4s;
+}
+
+.btn-primary{background:linear-gradient(135deg,var(--wine),var(--wine-light));color:#fff}
+.btn-primary:hover{transform:translateY(-4px)}
+
+.btn-outline{border:1px solid var(--wine);color:var(--wine)}
+.btn-outline:hover{background:var(--wine);color:#fff}
+
+/* RODAPÉ */
+
+footer{background:#080808;padding:54px 0 46px;text-align:center}
+
+.footer-content{display:flex;flex-direction:column;align-items:center;gap:22px}
+
+.footer-marca{display:flex;align-items:center;gap:14px;color:#fff}
+.footer-marca .logo-symbol{width:46px;height:46px;font-size:1.05rem}
+.footer-marca span{font-family:'Cormorant Garamond',serif;font-size:1.45rem;letter-spacing:1px}
+
+.footer-sep{width:64px;height:1px;background:rgba(255,255,255,.3)}
+
+.footer-copy{
+  font-size:.92rem;line-height:1.8;letter-spacing:.3px;
+  color:rgba(255,255,255,.9);
+}
+
+.footer-copy strong{color:#fff;font-weight:600}
+
+.socials{display:flex;gap:16px}
+
+.socials a{
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,116,138,.45);
+  color:var(--wine-soft);
+  text-decoration:none;
+  transition:.3s;
+}
+
+.socials a:hover{background:rgba(201,116,138,.2);color:#fff;border-color:var(--wine-soft)}
+
+/* MODAL */
+
+.modal-overlay{
+  position:fixed;inset:0;
+  z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+  background:rgba(8,2,5,.86);
+  backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;
+  overflow-y:auto;
+  transition:opacity .4s, visibility .4s;
+}
+
+.modal-overlay.open{opacity:1;visibility:visible}
+
+.modal-box{
+  position:relative;
+  width:100%;max-width:520px;max-height:92vh;
+  padding:52px 45px;
+  background:#0C0809;
+  border:1px solid rgba(201,116,138,.35);
+  color:#fff;
+  overflow-y:auto;
+  transform:translateY(26px);
+  transition:transform .45s;
+}
+
+.modal-overlay.open .modal-box{transform:translateY(0)}
+
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,116,138,.45);
+  background:none;
+  color:var(--wine-soft);
+  cursor:pointer;
+  transition:.35s;
+}
+
+.modal-close:hover{background:rgba(201,116,138,.22);color:#fff}
+
+.modal-abas{
+  display:flex;gap:6px;
+  margin-bottom:30px;
+  border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.modal-aba{
+  flex:1;padding:13px 8px;
+  border:none;border-bottom:2px solid transparent;
+  background:none;
+  color:rgba(255,255,255,.72);
+  font-family:'Montserrat',sans-serif;
+  font-size:.74rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.modal-aba:hover{color:#fff}
+.modal-aba.ativa{color:#fff;border-bottom-color:var(--wine-soft)}
+
+.eyebrow{
+  display:block;
+  color:var(--wine-soft);
+  font-size:.72rem;font-weight:600;letter-spacing:5px;text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.modal-box h2{font-size:2.6rem;line-height:1.1;margin-bottom:14px;color:#fff}
+.modal-sub{font-size:.88rem;line-height:1.9;color:rgba(255,255,255,.78);margin-bottom:32px}
+
+.field{margin-bottom:22px}
+
+.field > label{
+  display:block;
+  font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.78);
+  margin-bottom:10px;
+}
+
+.field input{
+  width:100%;
+  padding:11px 0;
+  border:none;border-bottom:1px solid rgba(255,255,255,.4);
+  background:transparent;
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.92rem;
+  transition:.3s;
+}
+
+.field input::placeholder{color:rgba(255,255,255,.45)}
+.field input:focus{outline:none;border-bottom-color:var(--wine-soft);box-shadow:0 2px 0 0 var(--wine-soft)}
+.field.invalido input{border-bottom-color:#FF8A80}
+
+.field .error{
+  display:block;min-height:16px;margin-top:8px;
+  font-size:.74rem;
+  color:#FF8A80;
+}
+
+.password-wrap{position:relative}
+.password-wrap input{padding-right:44px}
+
+.toggle-pass{
+  position:absolute;right:0;top:50%;
+  width:36px;height:36px;
+  border:none;background:none;
+  color:rgba(255,255,255,.7);
+  font-size:.9rem;cursor:pointer;
+  transform:translateY(-50%);
+}
+
+.toggle-pass:hover{color:var(--wine-soft)}
+
+.terms{
+  display:flex;align-items:flex-start;gap:12px;
+  margin:6px 0 26px;
+  font-size:.78rem;line-height:1.7;
+  color:rgba(255,255,255,.78);
+}
+
+.terms input{margin-top:3px;accent-color:var(--wine-soft);width:16px;height:16px}
+.terms a{color:var(--wine-soft);text-decoration:underline;text-underline-offset:3px}
+.terms.invalido{color:#FF8A80}
+
+.btn-submit{
+  width:100%;padding:18px;
+  border:none;
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.8rem;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn-submit:hover{transform:translateY(-3px)}
+.btn-submit:disabled{opacity:.65;cursor:wait;transform:none}
+
+.modal-caixa{
+  margin-top:26px;padding:22px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.04);
+  text-align:center;
+}
+
+.modal-caixa p{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:14px}
+
+.btn-caixa{
+  width:100%;padding:15px;
+  border:1px solid var(--wine-soft);
+  background:none;
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.76rem;
+  font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn-caixa:hover{background:rgba(201,116,138,.22)}
+
+.modal-alt{margin-top:22px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.72)}
+.modal-alt a{color:var(--wine-soft);text-decoration:underline;text-underline-offset:3px}
+
+.modal-sucesso{display:none;padding:16px 0;text-align:center}
+.modal-sucesso i{display:block;font-size:2.4rem;color:var(--wine-soft);margin-bottom:22px}
+.modal-sucesso h2{font-size:2rem;margin-bottom:14px}
+.modal-sucesso p{font-size:.88rem;line-height:1.9;color:rgba(255,255,255,.8);margin-bottom:30px}
+
+.btn-modal-fechar{
+  padding:16px 34px;
+  border:1px solid rgba(255,255,255,.45);
+  background:none;
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.78rem;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn-modal-fechar:hover{background:rgba(201,116,138,.22)}
+
+/* ACESSIBILIDADE */
+
+html.a11y-f1{font-size:112.5%}
+html.a11y-f2{font-size:125%}
+html.a11y-f3{font-size:140%}
+html.a11y-f4{font-size:160%}
+
+html.a11y-escuro{
+  --bg:#121212;
+  --surface:#1B1B1B;
+  --campo-fundo:#262626;
+  --ink:#EDEDED;
+  --ink-muted:#C6C6C6;
+  --border:#8A8A8A;
+  --divider:#3A3A3A;
+  --dot:#8A8A8A;
+  --focus:#FFD400;
+  --erro:#FF9A90;
+  --wine-ink:#E39AAB;
+}
+
+html.a11y-escuro body{background:var(--bg) !important;color:var(--ink) !important}
+html.a11y-escuro footer{background:#000}
+
+html.a11y-contraste{
+  --bg:#000;
+  --surface:#000;
+  --campo-fundo:#000;
+  --ink:#FFFFFF;
+  --ink-muted:#F0F0F0;
+  --border:#FFFFFF;
+  --divider:#FFFFFF;
+  --dot:#FFFFFF;
+  --focus:#FFD400;
+  --erro:#FFB4AB;
+  --wine-ink:#FFD400;
+  --wine-soft:#FFD400;
+}
+
+html.a11y-contraste footer{background:#000 !important;border-top:1px solid #fff}
+
+html.a11y-contraste :is(.card,.modal-box,.a11y-panel,.vazio){
+  background:#000 !important;
+  color:#fff !important;
+  border:1px solid #fff !important;
+  box-shadow:none !important;
+}
+
+html.a11y-contraste :is(.location,.badge,.eyebrow,.pagina-topo span){
+  color:#FFD400 !important;
+}
+
+html.a11y-contraste :is(.btn-primary,.btn-submit,.badge,.btn-caixa){
+  background:#FFD400 !important;
+  color:#000 !important;
+  border:1px solid #FFD400 !important;
+}
+
+html.a11y-contraste .filtro{
+  border-color:#fff !important;
+  color:#fff !important;
+  background:#000 !important;
+}
+
+html.a11y-contraste .filtro[aria-pressed="true"]{
+  background:#FFD400 !important;
+  color:#000 !important;
+  border-color:#FFD400 !important;
+}
+
+html.a11y-legivel :is(body,h1,h2,h3,h4,p,a,button,input,label,span,div,li){
+  font-family:Verdana,Tahoma,"Trebuchet MS",sans-serif !important;
+  letter-spacing:.4px;
+}
+
+html.a11y-legivel p{line-height:2.1 !important}
+html.a11y-legivel :is(h1,h2,h3){line-height:1.35 !important}
+
+html.a11y-espaco :is(p,li,.card-content p){
+  line-height:1.8 !important;
+  letter-spacing:.12em !important;
+  word-spacing:.16em !important;
+  margin-bottom:2em !important;
+}
+
+html.a11y-links a{
+  text-decoration:underline !important;
+  text-underline-offset:4px;
+  text-decoration-thickness:2px;
+}
+
+html.a11y-cinza{filter:grayscale(1) !important}
+
+html.a11y-sem-anim :is(*,*::before,*::after){
+  animation-duration:.001ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;
+  scroll-behavior:auto !important;
+}
+
+html.a11y-cursor,html.a11y-cursor *{cursor:var(--cursor) !important}
+html.a11y-cursor :is(input,textarea){cursor:text !important}
+html.a11y-cursor :is(a,button,[role="button"]){cursor:var(--cursor-link) !important}
+
+.pular-nav{
+  position:absolute;top:0;left:-9999px;
+  z-index:3000;
+  padding:14px 22px;
+  background:var(--wine);
+  color:#fff;
+  font-size:.85rem;text-decoration:none;
+}
+
+.pular-nav:focus{left:20px;top:20px}
+
+.a11y-widget{position:fixed;left:22px;bottom:22px;z-index:1500;font-family:'Montserrat',sans-serif}
+
+.a11y-toggle{
+  width:56px;height:56px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,116,138,.7);
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--wine),var(--wine-light));
+  color:#fff;
+  font-size:1.3rem;
+  cursor:pointer;
+  box-shadow:0 12px 34px rgba(0,0,0,.32);
+  transition:.35s;
+}
+
+.a11y-toggle:hover{transform:translateY(-3px)}
+
+.a11y-panel{
+  position:absolute;left:0;bottom:70px;
+  width:320px;max-height:76vh;
+  padding:20px;
+  background:var(--dark);
+  border:1px solid rgba(201,116,138,.45);
+  color:#fff;
+  overflow-y:auto;
+  opacity:0;visibility:hidden;
+  transform:translateY(12px);
+  transition:.3s;
+}
+
+.a11y-panel.aberto{opacity:1;visibility:visible;transform:translateY(0)}
+
+.a11y-topo{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+
+.a11y-topo h2{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.35rem;color:#fff;
+}
+
+.a11y-topo h2 i{color:var(--wine-soft)}
+
+.a11y-fechar{
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,116,138,.45);
+  background:none;
+  color:var(--wine-soft);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.a11y-fechar:hover{background:rgba(201,116,138,.22);color:#fff}
+
+.a11y-grupo{margin-bottom:16px}
+
+.a11y-rotulo{
+  display:block;
+  font-size:.64rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--wine-soft);
+  margin-bottom:10px;
+}
+
+.a11y-fonte-ctrl{display:flex;align-items:center;gap:6px}
+
+.a11y-fonte-ctrl button{
+  flex:1;padding:11px 0;
+  border:1px solid rgba(255,255,255,.35);
+  background:none;
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.85rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.a11y-fonte-ctrl button:hover:not(:disabled){border-color:var(--wine-soft);color:var(--wine-soft)}
+.a11y-fonte-ctrl button:disabled{opacity:.4;cursor:not-allowed}
+
+.a11y-fonte-ctrl span{
+  min-width:52px;
+  font-size:.75rem;text-align:center;
+  color:rgba(255,255,255,.85);
+}
+
+.a11y-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;padding:12px 14px;margin-bottom:7px;
+  border:1px solid rgba(255,255,255,.22);
+  background:none;
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.78rem;
+  text-align:left;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.a11y-item span{display:flex;align-items:center;gap:10px}
+.a11y-item i{width:16px;color:var(--wine-soft);text-align:center}
+.a11y-item:hover{border-color:rgba(201,116,138,.75)}
+
+.a11y-item::after{
+  content:'';
+  flex-shrink:0;
+  width:30px;height:15px;
+  border-radius:20px;
+  background:rgba(255,255,255,.3);
+  transition:.3s;
+}
+
+.a11y-item[aria-pressed="true"]{
+  border-color:var(--wine-soft);
+  background:rgba(201,116,138,.18);
+}
+
+.a11y-item[aria-pressed="true"]::after{background:var(--wine-soft)}
+
+.a11y-reset{
+  width:100%;padding:12px;
+  border:1px solid rgba(255,255,255,.4);
+  background:none;
+  color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:.7rem;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.a11y-reset:hover{background:rgba(255,255,255,.14)}
+
+/* RESPONSIVO */
 
 @media(max-width:1100px){
+  .catalogo-grid{grid-template-columns:repeat(2,1fr)}
+  .pagina-topo h1{font-size:3.4rem}
+}
 
- .cards{
- grid-template-columns:1fr 1fr;
- }
-
+@media(max-width:820px){
+  .nav-links a:not(.nav-cta):not(.nav-voltar){display:none}
+  .nav-links{gap:14px}
+  .logo-symbol{width:44px;height:44px;font-size:1.15rem}
+  .logo-text strong{font-size:1.2rem}
+  .logo-text span{font-size:.58rem;letter-spacing:3px}
 }
 
 @media(max-width:768px){
+  .catalogo-grid{grid-template-columns:1fr}
+  .pagina-topo{padding:150px 0 56px}
+  .pagina-topo h1{font-size:2.6rem}
+  .pagina-topo p{font-size:.9rem}
+  .catalogo{padding:60px 0 90px}
+  .modal-box{padding:44px 24px;max-height:94vh}
+  .modal-box h2{font-size:2rem}
+  .modal-aba{font-size:.68rem;letter-spacing:1.5px}
+  .filtro{padding:10px 16px;font-size:.68rem}
+}
 
- .cards{
- grid-template-columns:1fr;
- }
+@media(max-width:480px){
+  .a11y-widget{left:14px;bottom:14px}
+  .a11y-panel{width:calc(100vw - 28px);max-width:330px}
+  .a11y-toggle{width:50px;height:50px;font-size:1.15rem}
+  .filtro{padding:9px 13px;font-size:.64rem;letter-spacing:1px}
+}
 
- header h1{
- font-size:3rem;
- }
+/* VLIBRAS */
 
+html body div[vw],
+html body div[vw].enabled{
+  position:fixed !important;
+  inset:auto 20px 20px auto !important;
+  z-index:1400 !important;
+  margin:0 !important;
+  transform:none !important;
+  translate:none !important;
+}
+
+html body div[vw] :is([vw-access-button],[vw-access-button].active,.vw-access-button,.vw-access-button.active){
+  position:fixed !important;
+  inset:auto 20px 20px auto !important;
+  z-index:1400 !important;
+  margin:0 !important;
+  transform:none !important;
+  translate:none !important;
+}
+
+html body div[vw] :is(.vw-plugin-wrapper,.vw-plugin-top-wrapper){
+  position:fixed !important;
+  inset:auto 20px 20px auto !important;
+  margin:0 !important;
+  transform:none !important;
 }
 
 </style>
-
 </head>
 
 <body>
 
-<a href="index.html" class="back-btn">
-Voltar
-</a>
+<a href="#catalogo" class="pular-nav">Ir para o catálogo</a>
 
-<header>
+<nav class="navbar">
+  <div class="container nav-wrapper">
 
-<div>
+    <a href="index.html" class="logo">
+      <div class="logo-symbol" aria-hidden="true">PG</div>
+      <div class="logo-text">
+        <strong>Plano</strong>
+        <span>Gestão Imobiliária</span>
+      </div>
+    </a>
 
-<h1>Catálogo Exclusivo</h1>
+    <div class="nav-links">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#avaliacoes">Avaliações</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="index.html" class="nav-voltar">Voltar ao site</a>
+      <a href="#" class="nav-cta" data-abrir-cadastro>Criar conta</a>
+    </div>
 
-</div>
+  </div>
+</nav>
 
+<header class="pagina-topo">
+  <div class="container">
+    <span>Catálogo completo</span>
+    <h1>Doze imóveis em <strong>seis bairros</strong></h1>
+    <p>
+      Filtre por região ou busque pelo nome do imóvel, bairro ou característica.
+      Todos os imóveis passam por visita técnica antes de entrar no catálogo.
+    </p>
+  </div>
 </header>
 
-<section class="catalog">
+<main class="catalogo" id="catalogo">
+  <div class="container">
 
-<div class="container">
+    <div class="busca">
+      <div class="busca-campo">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <label for="busca" class="pular-nav">Buscar imóveis</label>
+        <input type="search" id="busca" placeholder="Buscar por nome, bairro ou detalhe" autocomplete="off">
+      </div>
+    </div>
 
-<div class="cards">
+    <div class="filtros" role="group" aria-label="Filtrar imóveis por região">
+      <button type="button" class="filtro" data-regiao="todas" aria-pressed="true">Todos</button>
+      <button type="button" class="filtro" data-regiao="Lago Sul" aria-pressed="false">Lago Sul</button>
+      <button type="button" class="filtro" data-regiao="Lago Norte" aria-pressed="false">Lago Norte</button>
+      <button type="button" class="filtro" data-regiao="Sudoeste" aria-pressed="false">Sudoeste</button>
+      <button type="button" class="filtro" data-regiao="Noroeste" aria-pressed="false">Noroeste</button>
+      <button type="button" class="filtro" data-regiao="Park Way" aria-pressed="false">Park Way</button>
+      <button type="button" class="filtro" data-regiao="Jardim Botânico" aria-pressed="false">Jardim Botânico</button>
+    </div>
 
-<div class="card">
+    <p class="resultado-info" id="resultado-info" aria-live="polite">12 imóveis encontrados</p>
 
-<div class="card-image">
+    <div class="catalogo-grid" id="catalogo-grid">
 
-<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2070&auto=format&fit=crop">
+      <div class="card" data-regiao="Lago Sul">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" alt="Residência Unique">
+          <div class="badge">LANÇAMENTO</div>
+        </div>
+        <div class="card-content">
+          <h3>Residência Unique</h3>
+          <div class="location">Lago Sul</div>
+          <p>Arquitetura contemporânea com vista privilegiada para o Lago Paranoá.</p>
+          <div class="details"><span>820m²</span><span>5 suítes</span><span>6 vagas</span></div>
+        </div>
+      </div>
 
-<div class="badge">
-NOVO
+      <div class="card" data-regiao="Sudoeste">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070&auto=format&fit=crop" alt="Penthouse Vista Livre">
+          <div class="badge">COBERTURA</div>
+        </div>
+        <div class="card-content">
+          <h3>Penthouse Vista Livre</h3>
+          <div class="location">Sudoeste</div>
+          <p>Cobertura duplex sofisticada com terraço panorâmico e elevador privativo.</p>
+          <div class="details"><span>560m²</span><span>4 suítes</span><span>4 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Park Way">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1575517111476-4f6c2e8b4b5a?q=80&w=2070&auto=format&fit=crop" alt="Mansão Jardim Secreto">
+          <div class="badge">EXCLUSIVO</div>
+        </div>
+        <div class="card-content">
+          <h3>Mansão Jardim Secreto</h3>
+          <div class="location">Park Way</div>
+          <p>Residência clássica rodeada por jardins privativos e áreas premium de lazer.</p>
+          <div class="details"><span>1500m²</span><span>6 suítes</span><span>10 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Lago Norte">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2070&auto=format&fit=crop" alt="Villa Supreme">
+          <div class="badge">NOVO</div>
+        </div>
+        <div class="card-content">
+          <h3>Villa Supreme</h3>
+          <div class="location">Lago Norte</div>
+          <p>Residência moderna com fachada minimalista e integração total com o jardim.</p>
+          <div class="details"><span>920m²</span><span>5 suítes</span><span>7 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Noroeste">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2070&auto=format&fit=crop" alt="Casa Alvorada">
+          <div class="badge">ALTO PADRÃO</div>
+        </div>
+        <div class="card-content">
+          <h3>Casa Alvorada</h3>
+          <div class="location">Noroeste</div>
+          <p>Projeto assinado com pé-direito duplo, adega climatizada e piscina aquecida.</p>
+          <div class="details"><span>680m²</span><span>4 suítes</span><span>5 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Jardim Botânico">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2070&auto=format&fit=crop" alt="Refúgio das Palmeiras">
+          <div class="badge">EXCLUSIVO</div>
+        </div>
+        <div class="card-content">
+          <h3>Refúgio das Palmeiras</h3>
+          <div class="location">Jardim Botânico</div>
+          <p>Terreno amplo com paisagismo tropical e vista aberta para o cerrado.</p>
+          <div class="details"><span>1100m²</span><span>5 suítes</span><span>8 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Lago Sul">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2070&auto=format&fit=crop" alt="Solar das Acácias">
+          <div class="badge">NOVO</div>
+        </div>
+        <div class="card-content">
+          <h3>Solar das Acácias</h3>
+          <div class="location">Lago Sul</div>
+          <p>Residência térrea com varanda gourmet, spa externo e jardim de inverno.</p>
+          <div class="details"><span>745m²</span><span>4 suítes</span><span>5 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Sudoeste">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070&auto=format&fit=crop" alt="Torre Bela Vista">
+          <div class="badge">COBERTURA</div>
+        </div>
+        <div class="card-content">
+          <h3>Torre Bela Vista</h3>
+          <div class="location">Sudoeste</div>
+          <p>Apartamento de alto padrão com automação completa e vista para o Parque da Cidade.</p>
+          <div class="details"><span>410m²</span><span>3 suítes</span><span>3 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Lago Norte">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop" alt="Casa das Pedras">
+          <div class="badge">EXCLUSIVO</div>
+        </div>
+        <div class="card-content">
+          <h3>Casa das Pedras</h3>
+          <div class="location">Lago Norte</div>
+          <p>Projeto em concreto aparente e pedra natural, com pé-direito triplo na sala.</p>
+          <div class="details"><span>860m²</span><span>5 suítes</span><span>6 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Noroeste">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2070&auto=format&fit=crop" alt="Villa Serena">
+          <div class="badge">ALTO PADRÃO</div>
+        </div>
+        <div class="card-content">
+          <h3>Villa Serena</h3>
+          <div class="location">Noroeste</div>
+          <p>Casa em condomínio fechado com segurança 24 horas e clube privativo.</p>
+          <div class="details"><span>520m²</span><span>4 suítes</span><span>4 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Jardim Botânico">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1575517111476-4f6c2e8b4b5a?q=80&w=2070&auto=format&fit=crop" alt="Quinta do Cerrado">
+          <div class="badge">LANÇAMENTO</div>
+        </div>
+        <div class="card-content">
+          <h3>Quinta do Cerrado</h3>
+          <div class="location">Jardim Botânico</div>
+          <p>Propriedade em terreno de esquina com pomar, quadra e casa de hóspedes.</p>
+          <div class="details"><span>1320m²</span><span>6 suítes</span><span>9 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-regiao="Park Way">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" alt="Edifício Ateliê">
+          <div class="badge">NOVO</div>
+        </div>
+        <div class="card-content">
+          <h3>Edifício Ateliê</h3>
+          <div class="location">Park Way</div>
+          <p>Unidade única com ateliê integrado, ideal para quem trabalha em casa.</p>
+          <div class="details"><span>380m²</span><span>3 suítes</span><span>4 vagas</span></div>
+        </div>
+      </div>
+
+      <div class="vazio" id="vazio" hidden>
+        <i class="fas fa-house-circle-xmark" aria-hidden="true"></i>
+        <h3>Nenhum imóvel encontrado</h3>
+        <p>Tente outro bairro ou limpe o campo de busca.</p>
+      </div>
+
+    </div>
+
+    <div class="cta-catalogo">
+      <h2>Não encontrou o que procura?</h2>
+      <p>
+        Nossa equipe acompanha lançamentos antes de entrarem no catálogo.
+        Fale com um corretor e receba as opções por e-mail.
+      </p>
+      <a href="index.html#contato" class="btn btn-primary">Falar com um corretor</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-content">
+
+    <div class="footer-marca">
+      <div class="logo-symbol" aria-hidden="true">PG</div>
+      <span>Plano Gestão Imobiliária</span>
+    </div>
+
+    <div class="socials">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="footer-sep" aria-hidden="true"></div>
+
+    <p class="footer-copy">
+      <strong>© 2026 Plano Gestão Imobiliária</strong><br>
+      Todos os direitos reservados. CRECI-DF 0000-J
+    </p>
+
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-conta" aria-hidden="true">
+  <div class="modal-box" id="modal-box" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+
+    <button class="modal-close" id="fechar-modal" aria-label="Fechar">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+
+    <div class="modal-abas" role="tablist" aria-label="Acesso à conta">
+      <button class="modal-aba ativa" id="aba-login" role="tab" aria-selected="true" aria-controls="painel-login">Entrar</button>
+      <button class="modal-aba" id="aba-cadastro" role="tab" aria-selected="false" aria-controls="painel-cadastro">Criar conta</button>
+    </div>
+
+    <div class="modal-painel" id="painel-login" role="tabpanel" aria-labelledby="aba-login">
+      <span class="eyebrow">Área do cliente</span>
+      <h2 id="titulo-login">Bem-vindo de volta</h2>
+      <p class="modal-sub">Entre para acompanhar seus imóveis favoritos e falar direto com seu corretor.</p>
+
+      <form id="form-login" novalidate>
+        <div class="field" id="f-login-email">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="voce@email.com" autocomplete="email">
+          <span class="error"></span>
+        </div>
+        <div class="field" id="f-login-senha">
+          <label for="login-senha">Senha</label>
+          <div class="password-wrap">
+            <input type="password" id="login-senha" placeholder="Sua senha" autocomplete="current-password">
+            <button type="button" class="toggle-pass" data-target="login-senha" aria-label="Mostrar senha">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span class="error"></span>
+        </div>
+        <button type="submit" class="btn-submit" id="btn-login">Entrar</button>
+      </form>
+
+      <div class="modal-caixa">
+        <p>Ainda não tem conta?</p>
+        <button type="button" class="btn-caixa" data-ir-para="cadastro">Criar conta grátis</button>
+      </div>
+
+      <p class="modal-alt">Precisa de ajuda? <a href="index.html#contato">Fale com um corretor</a></p>
+    </div>
+
+    <div class="modal-painel" id="painel-cadastro" role="tabpanel" aria-labelledby="aba-cadastro" hidden>
+      <span class="eyebrow">Área do cliente</span>
+      <h2 id="titulo-cadastro">Crie sua conta</h2>
+      <p class="modal-sub">Tenha acesso antecipado a lançamentos exclusivos e acompanhe seus imóveis favoritos.</p>
+
+      <form id="form-cadastro" novalidate>
+        <div class="field" id="f-nome">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+          <span class="error"></span>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="voce@email.com" autocomplete="email">
+          <span class="error"></span>
+        </div>
+        <div class="field" id="f-telefone">
+          <label for="telefone">Telefone (opcional)</label>
+          <input type="tel" id="telefone" placeholder="(61) 99999-9999" autocomplete="tel">
+          <span class="error"></span>
+        </div>
+        <div class="field" id="f-senha">
+          <label for="senha">Senha</label>
+          <div class="password-wrap">
+            <input type="password" id="senha" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+            <button type="button" class="toggle-pass" data-target="senha" aria-label="Mostrar senha">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span class="error"></span>
+        </div>
+        <div class="field" id="f-confirma">
+          <label for="confirma">Confirmar senha</label>
+          <div class="password-wrap">
+            <input type="password" id="confirma" placeholder="Repita a senha" autocomplete="new-password">
+            <button type="button" class="toggle-pass" data-target="confirma" aria-label="Mostrar senha">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span class="error"></span>
+        </div>
+        <label class="terms" id="f-termos">
+          <input type="checkbox" id="termos">
+          <span>Concordo com os <a href="#">termos de uso</a> e a <a href="#">política de privacidade</a>.</span>
+        </label>
+        <button type="submit" class="btn-submit" id="btn-enviar">Criar conta</button>
+      </form>
+
+      <div class="modal-caixa">
+        <p>Já tem uma conta?</p>
+        <button type="button" class="btn-caixa" data-ir-para="login">Entrar na minha conta</button>
+      </div>
+    </div>
+
+    <div class="modal-sucesso" id="modal-sucesso">
+      <i class="fas fa-check" aria-hidden="true"></i>
+      <h2 id="sucesso-titulo">Conta criada</h2>
+      <p id="sucesso-texto">Tudo certo. Seu cadastro foi registrado.</p>
+      <button class="btn-modal-fechar" id="fechar-sucesso">Continuar navegando</button>
+    </div>
+
+  </div>
 </div>
 
-</div>
+<script>
 
-<div class="card-content">
+const $=(s,ctx=document)=>ctx.querySelector(s);
+const $$=(s,ctx=document)=>[...ctx.querySelectorAll(s)];
+const ler=c=>{try{return JSON.parse(localStorage.getItem(c))}catch(e){return null}};
+const gravar=(c,v)=>{try{localStorage.setItem(c,JSON.stringify(v))}catch(e){}};
 
-<h3>Villa Supreme</h3>
+/* ===== 1. filtros e busca do catalogo ===== */
 
-<div class="location">
-Lago Norte
-</div>
+(function(){
 
-<p>
-Residência moderna com fachada minimalista.
-</p>
+  const grid=$('#catalogo-grid');
+  if(!grid)return;
 
-<div class="details">
+  const cards=$$('.card',grid);
+  const filtros=$$('.filtro');
+  const busca=$('#busca');
+  const info=$('#resultado-info');
+  const vazio=$('#vazio');
 
-<span>920m²</span>
-<span>5 suítes</span>
-<span>7 vagas</span>
+  let regiao='todas';
 
-</div>
+  const normalizar=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
-</div>
+  cards.forEach(c=>{c.dataset.busca=normalizar(c.textContent)});
 
-</div>
+  function aplicar(){
 
-</div>
+    const termo=normalizar(busca.value.trim());
+    let total=0;
 
-</div>
+    cards.forEach(card=>{
+      const regiaoOk=regiao==='todas'||card.dataset.regiao===regiao;
+      const buscaOk=!termo||card.dataset.busca.includes(termo);
+      const mostra=regiaoOk&&buscaOk;
+      card.hidden=!mostra;
+      if(mostra)total++;
+    });
 
-</section>
+    vazio.hidden=total>0;
+
+    info.textContent=total===0
+      ?'Nenhum imóvel encontrado'
+      :total===1
+        ?'1 imóvel encontrado'
+        :total+' imóveis encontrados';
+  }
+
+  filtros.forEach(botao=>{
+    botao.onclick=()=>{
+      filtros.forEach(b=>b.setAttribute('aria-pressed','false'));
+      botao.setAttribute('aria-pressed','true');
+      regiao=botao.dataset.regiao;
+      aplicar();
+    };
+  });
+
+  busca.addEventListener('input',aplicar);
+
+  aplicar();
+
+})();
+
+/* ===== 2. modal de conta e validacao ===== */
+
+const modal=$('#modal-conta');
+const modalBox=$('#modal-box');
+const painelLogin=$('#painel-login');
+const painelCadastro=$('#painel-cadastro');
+const abaLogin=$('#aba-login');
+const abaCadastro=$('#aba-cadastro');
+const formSucesso=$('#modal-sucesso');
+const abas=$('.modal-abas');
+
+let focoAnterior=null;
+
+function mostrarPainel(nome){
+
+  const login=nome==='login';
+
+  painelLogin.hidden=!login;
+  painelCadastro.hidden=login;
+
+  abaLogin.classList.toggle('ativa',login);
+  abaCadastro.classList.toggle('ativa',!login);
+  abaLogin.setAttribute('aria-selected',String(login));
+  abaCadastro.setAttribute('aria-selected',String(!login));
+
+  modalBox.setAttribute('aria-labelledby',login?'titulo-login':'titulo-cadastro');
+
+  formSucesso.style.display='none';
+  abas.hidden=false;
+  painelLogin.classList.remove('oculto');
+  painelCadastro.classList.remove('oculto');
+
+  setTimeout(()=>(login?$('#login-email'):$('#nome')).focus(),120);
+}
+
+function abrirModal(painel='cadastro'){
+  focoAnterior=document.activeElement;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  mostrarPainel(painel);
+}
+
+function fecharModal(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  if(focoAnterior)focoAnterior.focus();
+}
+
+const mostrarSucesso=(t,x)=>{
+  abas.hidden=true;
+  painelLogin.classList.add('oculto');
+  painelCadastro.classList.add('oculto');
+  $('#sucesso-titulo').textContent=t;
+  $('#sucesso-texto').textContent=x;
+  formSucesso.style.display='block';
+};
+
+$$('[data-abrir-cadastro]').forEach(el=>el.onclick=e=>{e.preventDefault();abrirModal('cadastro')});
+$$('[data-abrir-login]').forEach(el=>el.onclick=e=>{e.preventDefault();abrirModal('login')});
+$$('[data-ir-para]').forEach(el=>el.onclick=()=>mostrarPainel(el.dataset.irPara));
+
+abaLogin.onclick=()=>mostrarPainel('login');
+abaCadastro.onclick=()=>mostrarPainel('cadastro');
+
+$('#fechar-modal').onclick=fecharModal;
+modal.onclick=e=>{if(e.target===modal)fecharModal()};
+
+$('#fechar-sucesso').onclick=()=>{
+  $('#form-login').reset();
+  $('#form-cadastro').reset();
+  $$('.field').forEach(f=>{
+    f.classList.remove('invalido');
+    f.querySelector('.error').textContent='';
+  });
+  $('#f-termos').classList.remove('invalido');
+  $('#btn-enviar').disabled=false;
+  $('#btn-enviar').textContent='Criar conta';
+  $('#btn-login').disabled=false;
+  $('#btn-login').textContent='Entrar';
+  mostrarPainel('login');
+  fecharModal();
+};
+
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modal.classList.contains('open'))fecharModal();
+});
+
+$$('.toggle-pass').forEach(b=>b.onclick=()=>{
+  const i=$('#'+b.dataset.target);
+  const ic=b.firstElementChild;
+  const v=i.type==='text';
+  i.type=v?'password':'text';
+  ic.classList.toggle('fa-eye',v);
+  ic.classList.toggle('fa-eye-slash',!v);
+  b.setAttribute('aria-label',v?'Mostrar senha':'Ocultar senha');
+});
+
+function validar({campo,teste}){
+  const bloco=campo.closest('.field');
+  const alvo=bloco.querySelector('.error');
+  const r=teste(campo.value);
+  bloco.classList.toggle('invalido',r!==true);
+  if(alvo)alvo.textContent=r===true?'':r;
+  return r===true;
+}
+
+const testarEmail=v=>/^\S+@\S+\.\S{2,}$/i.test(v.trim())||'Informe um e-mail válido.';
+
+const regrasCadastro={
+  nome:{campo:$('#nome'),teste:v=>v.trim().length>=3||'Informe seu nome completo.'},
+  email:{campo:$('#email'),teste:testarEmail},
+  senha:{campo:$('#senha'),teste:v=>v.length>=8||'A senha precisa ter ao menos 8 caracteres.'},
+  confirma:{campo:$('#confirma'),teste:v=>v===$('#senha').value||'As senhas não coincidem.'}
+};
+
+const regrasLogin={
+  email:{campo:$('#login-email'),teste:testarEmail},
+  senha:{campo:$('#login-senha'),teste:v=>v.length>=8||'A senha precisa ter ao menos 8 caracteres.'}
+};
+
+Object.values({...regrasCadastro,...regrasLogin}).forEach(r=>{
+  r.campo.addEventListener('blur',()=>validar(r));
+  r.campo.addEventListener('input',()=>{
+    const b=r.campo.closest('.field');
+    if(b.classList.contains('invalido'))validar(r);
+  });
+});
+
+const mascararTelefone=i=>i.addEventListener('input',()=>{
+  const n=i.value.replace(/\D/g,'').slice(0,11);
+  i.value=n.length>6?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`
+        :n.length>2?`(${n.slice(0,2)}) ${n.slice(2)}`
+        :n.length?`(${n}`:'';
+});
+
+mascararTelefone($('#telefone'));
+
+$('#form-cadastro').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=Object.values(regrasCadastro).map(validar).every(Boolean);
+  const termosOk=$('#termos').checked;
+  $('#f-termos').classList.toggle('invalido',!termosOk);
+  if(!ok||!termosOk)return;
+
+  const btn=$('#btn-enviar');
+  btn.disabled=true;
+  btn.textContent='Criando conta...';
+
+  setTimeout(()=>{
+    const u={
+      nome:regrasCadastro.nome.campo.value.trim(),
+      email:regrasCadastro.email.campo.value.trim().toLowerCase(),
+      telefone:$('#telefone').value.trim(),
+      criadoEm:new Date().toISOString()
+    };
+    gravar('pg_usuario',u);
+    gravar('pg_sessao',{nome:u.nome,email:u.email,desde:u.criadoEm});
+    btn.disabled=false;
+    btn.textContent='Criar conta';
+    mostrarSucesso('Conta criada',`Tudo certo, ${u.nome.split(' ')[0]}. Seu cadastro foi registrado com sucesso.`);
+  },900);
+});
+
+$('#form-login').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=Object.values(regrasLogin).map(validar).every(Boolean);
+  if(!ok)return;
+
+  const u=ler('pg_usuario');
+  const email=$('#login-email').value.trim().toLowerCase();
+
+  if(!u){
+    $('#f-login-email').classList.add('invalido');
+    $('#f-login-email .error').textContent='Nenhuma conta encontrada. Crie uma conta primeiro.';
+    return;
+  }
+
+  if(u.email!==email){
+    $('#f-login-email').classList.add('invalido');
+    $('#f-login-email .error').textContent='Este e-mail não está cadastrado.';
+    return;
+  }
+
+  const btn=$('#btn-login');
+  btn.disabled=true;
+  btn.textContent='Entrando...';
+
+  setTimeout(()=>{
+    gravar('pg_sessao',{nome:u.nome,email:u.email,desde:new Date().toISOString()});
+    btn.disabled=false;
+    btn.textContent='Entrar';
+    mostrarSucesso('Bem-vindo de volta',`Olá, ${u.nome.split(' ')[0]}. Sua sessão foi iniciada.`);
+  },700);
+});
+
+/* ===== 3. acessibilidade ===== */
+
+(function(){
+
+  const CHAVE='pg_a11y';
+  const MAX_FONTE=4;
+  const html=document.documentElement;
+
+  const padrao={fonte:0,contraste:false,escuro:false,cinza:false,cursor:false,links:false,legivel:false,espaco:false,semAnim:false};
+
+  let estado={...padrao};
+
+  const salvo=ler(CHAVE);
+  if(salvo&&typeof salvo==='object')estado={...padrao,...salvo};
+
+  const widget=document.createElement('div');
+  widget.className='a11y-widget';
+
+  widget.innerHTML=`
+    <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Menu de acessibilidade">
+
+      <div class="a11y-topo">
+        <h2><i class="fas fa-universal-access" aria-hidden="true"></i> Acessibilidade</h2>
+        <button class="a11y-fechar" id="a11y-fechar" aria-label="Fechar menu">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="a11y-grupo">
+        <span class="a11y-rotulo">Tamanho do texto</span>
+        <div class="a11y-fonte-ctrl">
+          <button data-fonte="menos" aria-label="Diminuir texto">A−</button>
+          <span id="a11y-nivel" aria-live="polite">100%</span>
+          <button data-fonte="mais" aria-label="Aumentar texto">A+</button>
+        </div>
+      </div>
+
+      <div class="a11y-grupo">
+        <button class="a11y-item" data-acao="escuro" aria-pressed="false"><span><i class="fas fa-moon"></i> Modo escuro</span></button>
+        <button class="a11y-item" data-acao="contraste" aria-pressed="false"><span><i class="fas fa-circle-half-stroke"></i> Alto contraste</span></button>
+        <button class="a11y-item" data-acao="cursor" aria-pressed="false"><span><i class="fas fa-arrow-pointer"></i> Cursor ampliado</span></button>
+        <button class="a11y-item" data-acao="legivel" aria-pressed="false"><span><i class="fas fa-font"></i> Fonte legível</span></button>
+        <button class="a11y-item" data-acao="espaco" aria-pressed="false"><span><i class="fas fa-text-height"></i> Espaçamento de texto</span></button>
+        <button class="a11y-item" data-acao="links" aria-pressed="false"><span><i class="fas fa-link"></i> Sublinhar links</span></button>
+        <button class="a11y-item" data-acao="cinza" aria-pressed="false"><span><i class="fas fa-droplet"></i> Escala de cinza</span></button>
+        <button class="a11y-item" data-acao="semAnim" aria-pressed="false"><span><i class="fas fa-pause"></i> Pausar animações</span></button>
+      </div>
+
+      <button class="a11y-reset" id="a11y-reset">Restaurar padrão</button>
+
+    </div>
+
+    <button class="a11y-toggle" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-panel" aria-label="Abrir menu de acessibilidade">
+      <i class="fas fa-universal-access" aria-hidden="true"></i>
+    </button>
+  `;
+
+  document.body.appendChild(widget);
+
+  const painel=$('#a11y-panel');
+  const botao=$('#a11y-toggle');
+  const fechar=$('#a11y-fechar');
+  const nivel=$('#a11y-nivel');
+  const btnMenos=$('[data-fonte="menos"]',painel);
+  const btnMais=$('[data-fonte="mais"]',painel);
+
+  function aplicar(){
+    for(let i=1;i<=MAX_FONTE;i++)html.classList.toggle('a11y-f'+i,estado.fonte===i);
+    ['contraste','escuro','cinza','cursor','links','legivel','espaco'].forEach(k=>html.classList.toggle('a11y-'+k,estado[k]));
+    html.classList.toggle('a11y-sem-anim',estado.semAnim);
+    $$('[data-acao]',painel).forEach(el=>el.setAttribute('aria-pressed',String(!!estado[el.dataset.acao])));
+    nivel.textContent=Math.round(100+estado.fonte*12.5)+'%';
+    btnMenos.disabled=estado.fonte===0;
+    btnMais.disabled=estado.fonte===MAX_FONTE;
+    gravar(CHAVE,estado);
+  }
+
+  const abrirPainel=()=>{
+    painel.classList.add('aberto');
+    botao.setAttribute('aria-expanded','true');
+    botao.setAttribute('aria-label','Fechar menu de acessibilidade');
+    setTimeout(()=>fechar.focus(),200);
+  };
+
+  const fecharPainel=()=>{
+    painel.classList.remove('aberto');
+    botao.setAttribute('aria-expanded','false');
+    botao.setAttribute('aria-label','Abrir menu de acessibilidade');
+  };
+
+  const alternar=()=>painel.classList.contains('aberto')?fecharPainel():abrirPainel();
+
+  botao.onclick=alternar;
+
+  fechar.onclick=()=>{fecharPainel();botao.focus()};
+
+  document.addEventListener('click',e=>{
+    if(painel.classList.contains('aberto')&&!widget.contains(e.target))fecharPainel();
+  });
+
+  $$('[data-acao]',painel).forEach(el=>el.onclick=()=>{
+    estado[el.dataset.acao]=!estado[el.dataset.acao];
+    aplicar();
+  });
+
+  const ajustarFonte=d=>{
+    estado.fonte=Math.min(Math.max(estado.fonte+d,0),MAX_FONTE);
+    aplicar();
+  };
+
+  btnMais.onclick=()=>ajustarFonte(1);
+  btnMenos.onclick=()=>ajustarFonte(-1);
+
+  $('#a11y-reset').onclick=()=>{estado={...padrao};aplicar()};
+
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&painel.classList.contains('aberto')){
+      fecharPainel();
+      botao.focus();
+      return;
+    }
+    if(!e.altKey)return;
+    const acoes={
+      a:()=>alternar(),
+      '2':()=>ajustarFonte(1),
+      '3':()=>ajustarFonte(-1),
+      '4':()=>{estado.fonte=0;aplicar()},
+      '5':()=>{estado.contraste=!estado.contraste;aplicar()},
+      '6':()=>{estado.escuro=!estado.escuro;aplicar()},
+      '7':()=>{estado.cursor=!estado.cursor;aplicar()}
+    };
+    const acao=acoes[e.key.toLowerCase()];
+    if(acao){e.preventDefault();acao()}
+  });
+
+  aplicar();
+
+  if(!document.querySelector('[vw]')){
+    const container=document.createElement('div');
+    container.setAttribute('vw','');
+    container.className='enabled';
+    container.innerHTML='<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    document.body.appendChild(container);
+    const script=document.createElement('script');
+    script.src='https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.onload=()=>{
+      try{new window.VLibras.Widget('https://vlibras.gov.br/app')}catch(e){}
+    };
+    document.body.appendChild(script);
+  }
+
+})();
+
+</script>
 
 </body>
 </html>
