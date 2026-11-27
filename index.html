@@ -1120,7 +1120,8 @@ html.a11y-escuro .resumo-item,
 html.a11y-escuro .vazio,
 html.a11y-escuro .modal-box,
 html.a11y-escuro .auth-card,
-html.a11y-escuro .a11y-panel{
+html.a11y-escuro .a11y-panel,
+html.a11y-escuro .avaliacao-form{
   background:#1e1e1e !important;
   color:#e8e8e8 !important;
   border-color:#333 !important;
@@ -1134,7 +1135,8 @@ html.a11y-escuro h4{
 }
 
 html.a11y-escuro p,
-html.a11y-escuro .details{
+html.a11y-escuro .details,
+html.a11y-escuro .avaliacao-intro{
   color:#cfcfcf !important;
 }
 
@@ -1157,9 +1159,13 @@ html.a11y-escuro footer{
   background:#000 !important;
 }
 
-html.a11y-escuro .field input{
+html.a11y-escuro .field input,
+html.a11y-escuro .field-avaliacao input,
+html.a11y-escuro .field-avaliacao select,
+html.a11y-escuro .field-avaliacao textarea{
   color:#fff !important;
-  border-bottom-color:#555 !important;
+  background:#1e1e1e !important;
+  border-color:#444 !important;
 }
 
 html.a11y-contraste body{
@@ -1634,6 +1640,49 @@ html.a11y-contraste .logo-symbol{
   }
 
 }
+
+/* ===== VLIBRAS: ancorar no canto inferior direito ===== */
+
+html body div[vw],
+html body div[vw].enabled{
+  position:fixed !important;
+  top:auto !important;
+  left:auto !important;
+  right:20px !important;
+  bottom:20px !important;
+  transform:none !important;
+  translate:none !important;
+  margin:0 !important;
+  z-index:1400 !important;
+}
+
+html body div[vw] [vw-access-button],
+html body div[vw] [vw-access-button].active,
+html body div[vw] .vw-access-button,
+html body div[vw] .vw-access-button.active{
+  position:fixed !important;
+  top:auto !important;
+  left:auto !important;
+  right:20px !important;
+  bottom:20px !important;
+  transform:none !important;
+  translate:none !important;
+  margin:0 !important;
+  z-index:1400 !important;
+}
+
+html body div[vw] .vw-plugin-wrapper,
+html body div[vw] .vw-plugin-top-wrapper{
+  position:fixed !important;
+  top:auto !important;
+  left:auto !important;
+  right:20px !important;
+  bottom:20px !important;
+  transform:none !important;
+  margin:0 !important;
+}
+
+/* ===== FIM VLIBRAS ===== */
 
 </style>
 
