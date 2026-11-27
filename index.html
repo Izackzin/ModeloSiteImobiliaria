@@ -1,3 +1,6 @@
+
+html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -14,712 +17,45 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<style>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="acessibilidade.css">
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  font-family:'Montserrat',sans-serif;
-  background:#F8F6F2;
-  color:#3f3f3f;
-  overflow-x:hidden;
-}
-
-:root{
-  --wine:#5C0B1A;
-  --wine-light:#7A1227;
-  --wine-soft:#B35A6B;
-}
-
-.container{
-  width:min(1400px,92%);
-  margin:auto;
-}
-
-h1,h2,h3,h4{
-  font-family:'Cormorant Garamond',serif;
-  font-weight:400;
-}
-
-/* HEADER */
-
-header{
-  height:100vh;
-  background:
-  linear-gradient(rgba(15,0,5,.78),rgba(0,0,0,.62)),
-  url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop');
-  background-size:cover;
-  background-position:center;
-  color:white;
-}
-
-/* NAVBAR */
-
-.navbar{
-  position:fixed;
-  width:100%;
-  top:0;
-  left:0;
-  z-index:999;
-  padding:28px 0;
-  transition:.4s;
-}
-
-.navbar.scrolled{
-  background:rgba(8,8,8,.82);
-  backdrop-filter:blur(14px);
-}
-
-.nav-wrapper{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  text-decoration:none;
-  color:white;
-}
-
-.logo-symbol{
-  width:58px;
-  height:58px;
-  border:1px solid rgba(179,90,107,.4);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--wine-soft);
-  font-size:1.5rem;
-}
-
-.logo-text strong{
-  font-size:1.5rem;
-  letter-spacing:2px;
-}
-
-.logo-text span{
-  font-size:.7rem;
-  letter-spacing:5px;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.65);
-  display:block;
-}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:40px;
-}
-
-.nav-links a{
-  text-decoration:none;
-  color:white;
-  text-transform:uppercase;
-  font-size:.8rem;
-  letter-spacing:2px;
-}
-
-/* NOVO: BOTÃO DE CADASTRO NA NAVBAR */
-
-.nav-links .nav-cta{
-  padding:13px 26px;
-  border:1px solid rgba(179,90,107,.45);
-  color:var(--wine-soft);
-  transition:.4s;
-}
-
-.nav-links .nav-cta:hover{
-  background:rgba(179,90,107,.18);
-}
-
-.nav-contact{
-  width:46px;
-  height:46px;
-  border-radius:50%;
-  border:1px solid rgba(179,90,107,.25);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--wine-soft);
-}
-
-/* HERO */
-
-.hero{
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-.hero-content{
-  max-width:1000px;
-  padding:0 20px;
-}
-
-.hero-sub{
-  color:var(--wine-soft);
-  letter-spacing:6px;
-  text-transform:uppercase;
-  margin-bottom:25px;
-}
-
-.hero h1{
-  font-size:6rem;
-  line-height:1;
-  margin-bottom:30px;
-}
-
-.hero h1 strong{
-  color:var(--wine-soft);
-}
-
-.hero p{
-  line-height:2;
-  max-width:760px;
-  margin:auto;
-  color:rgba(255,255,255,.85);
-}
-
-.hero-buttons{
-  margin-top:45px;
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.btn{
-  padding:18px 38px;
-  text-decoration:none;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-size:.8rem;
-  transition:.4s;
-}
-
-.btn-primary{
-  background:linear-gradient(135deg,var(--wine),var(--wine-light));
-  color:white;
-}
-
-.btn-primary:hover{
-  transform:translateY(-4px);
-}
-
-.btn-outline{
-  border:1px solid rgba(255,255,255,.2);
-  color:white;
-}
-
-.btn-outline:hover{
-  background:rgba(255,255,255,.08);
-}
-
-/* SECTIONS */
-
-section{
-  padding:120px 0;
-}
-
-.section-top{
-  text-align:center;
-  margin-bottom:70px;
-}
-
-.section-top span{
-  color:var(--wine-soft);
-  letter-spacing:5px;
-  text-transform:uppercase;
-  font-size:.8rem;
-}
-
-.section-top h2{
-  font-size:4rem;
-  margin-top:15px;
-}
-
-/* SOBRE */
-
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:70px;
-  align-items:center;
-}
-
-.about-image{
-  height:600px;
-  overflow:hidden;
-}
-
-.about-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.about-text h3{
-  font-size:3rem;
-  margin-bottom:25px;
-}
-
-.about-text p{
-  line-height:2;
-  margin-bottom:25px;
-}
-
-/* IMÓVEIS */
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:35px;
-}
-
-.card{
-  background:white;
-  overflow:hidden;
-  transition:.5s;
-}
-
-.card:hover{
-  transform:translateY(-12px);
-  box-shadow:0 25px 60px rgba(0,0,0,.12);
-}
-
-.card-image{
-  height:380px;
-  overflow:hidden;
-  position:relative;
-}
-
-.card-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.badge{
-  position:absolute;
-  top:20px;
-  left:20px;
-  background:linear-gradient(135deg,var(--wine),var(--wine-light));
-  color:white;
-  padding:10px 18px;
-  font-size:.7rem;
-  letter-spacing:3px;
-}
-
-.card-content{
-  padding:35px;
-}
-
-.card-content h3{
-  font-size:2rem;
-  margin-bottom:10px;
-}
-
-.location{
-  color:var(--wine-soft);
-  text-transform:uppercase;
-  letter-spacing:2px;
-  margin-bottom:18px;
-  font-size:.8rem;
-}
-
-.card-content p{
-  line-height:1.9;
-  margin-bottom:25px;
-}
-
-.details{
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid #eee;
-  padding-top:20px;
-  color:#777;
-}
-
-/* BOTÃO CATÁLOGO */
-
-.more-properties-wrapper{
-  display:flex;
-  justify-content:center;
-  margin-top:60px;
-}
-
-.more-properties-btn{
-  background:linear-gradient(135deg,var(--wine),var(--wine-light));
-  color:white;
-  padding:18px 40px;
-  text-decoration:none;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  transition:.4s;
-}
-
-.more-properties-btn:hover{
-  transform:translateY(-4px) scale(1.02);
-}
-
-/* FOOTER */
-
-footer{
-  background:#080808;
-  padding:55px 0;
-}
-
-.footer-content{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:rgba(255,255,255,.5);
-}
-
-.socials{
-  display:flex;
-  gap:18px;
-}
-
-.socials a{
-  width:45px;
-  height:45px;
-  border:1px solid rgba(179,90,107,.2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--wine-soft);
-  text-decoration:none;
-}
-
-/* ===== NOVO: MODAL DE CADASTRO ===== */
-
-.modal-overlay{
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-
-  background:rgba(8,2,5,.84);
-  backdrop-filter:blur(10px);
-
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .4s, visibility .4s;
-
-  overflow-y:auto;
-}
-
-.modal-overlay.open{
-  opacity:1;
-  visibility:visible;
-}
-
-.modal-box{
-  position:relative;
-  width:100%;
-  max-width:520px;
-
-  background:rgba(12,8,9,.97);
-  border:1px solid rgba(179,90,107,.28);
-
-  padding:55px 45px;
-  color:white;
-
-  max-height:92vh;
-  overflow-y:auto;
-
-  transform:translateY(26px);
-  transition:transform .45s;
-}
-
-.modal-overlay.open .modal-box{
-  transform:translateY(0);
-}
-
-.modal-close{
-  position:absolute;
-  top:16px;
-  right:16px;
-
-  width:42px;
-  height:42px;
-
-  background:none;
-  border:1px solid rgba(179,90,107,.25);
-
-  color:var(--wine-soft);
-  cursor:pointer;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  transition:.35s;
-}
-
-.modal-close:hover{
-  background:rgba(179,90,107,.18);
-}
-
-.eyebrow{
-  display:block;
-  color:var(--wine-soft);
-  letter-spacing:5px;
-  text-transform:uppercase;
-  font-size:.72rem;
-  margin-bottom:18px;
-}
-
-.modal-box h2{
-  font-size:2.8rem;
-  line-height:1.1;
-  margin-bottom:15px;
-}
-
-.modal-sub{
-  color:rgba(255,255,255,.65);
-  line-height:1.9;
-  font-size:.88rem;
-  margin-bottom:36px;
-}
-
-.field{
-  margin-bottom:22px;
-}
-
-.field label{
-  display:block;
-  font-size:.7rem;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.6);
-  margin-bottom:10px;
-}
-
-.field input{
-  width:100%;
-  background:transparent;
-  border:none;
-  border-bottom:1px solid rgba(255,255,255,.2);
-  padding:10px 0;
-  color:white;
-  font-family:'Montserrat',sans-serif;
-  font-size:.92rem;
-  transition:.3s;
-}
-
-.field input::placeholder{
-  color:rgba(255,255,255,.3);
-}
-
-.field input:focus{
-  outline:none;
-  border-bottom-color:var(--wine-soft);
-}
-
-.field.invalid input{
-  border-bottom-color:#e06a6a;
-}
-
-.field .error{
-  display:block;
-  min-height:14px;
-  margin-top:8px;
-  font-size:.72rem;
-  color:#e08a8a;
-}
-
-.password-wrap{
-  position:relative;
-}
-
-.password-wrap input{
-  padding-right:40px;
-}
-
-.toggle-pass{
-  position:absolute;
-  right:0;
-  top:50%;
-  transform:translateY(-50%);
-  background:none;
-  border:none;
-  color:rgba(255,255,255,.45);
-  cursor:pointer;
-  font-size:.9rem;
-}
-
-.toggle-pass:hover{
-  color:var(--wine-soft);
-}
-
-.terms{
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  margin:6px 0 28px;
-  font-size:.78rem;
-  line-height:1.7;
-  color:rgba(255,255,255,.55);
-}
-
-.terms input{
-  margin-top:3px;
-  accent-color:var(--wine-light);
-}
-
-.terms a{
-  color:var(--wine-soft);
-  text-decoration:none;
-}
-
-.btn-submit{
-  width:100%;
-  padding:18px;
-  border:none;
-  background:linear-gradient(135deg,var(--wine),var(--wine-light));
-  color:white;
-  font-family:'Montserrat',sans-serif;
-  font-size:.8rem;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:.4s;
-}
-
-.btn-submit:hover{
-  transform:translateY(-3px);
-}
-
-.btn-submit:disabled{
-  opacity:.6;
-  cursor:wait;
-  transform:none;
-}
-
-.modal-alt{
-  margin-top:26px;
-  text-align:center;
-  font-size:.8rem;
-  color:rgba(255,255,255,.55);
-}
-
-.modal-alt a{
-  color:var(--wine-soft);
-  text-decoration:none;
-}
-
-/* SUCESSO DENTRO DO MODAL */
-
-.modal-success{
-  display:none;
-  text-align:center;
-  padding:20px 0;
-}
-
-.modal-success i{
-  display:block;
-  font-size:2.4rem;
-  color:var(--wine-soft);
-  margin-bottom:22px;
-}
-
-.modal-success h2{
-  font-size:2rem;
-  margin-bottom:14px;
-}
-
-.modal-success p{
-  color:rgba(255,255,255,.65);
-  line-height:1.9;
-  font-size:.88rem;
-  margin-bottom:30px;
-}
-
-.btn-modal-fechar{
-  padding:16px 34px;
-  background:none;
-  border:1px solid rgba(255,255,255,.25);
-  color:white;
-  font-family:'Montserrat',sans-serif;
-  font-size:.78rem;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:.4s;
-}
-
-.btn-modal-fechar:hover{
-  background:rgba(179,90,107,.2);
-}
-
-/* ===== FIM DO MODAL ===== */
-
-/* RESPONSIVO */
-
-@media(max-width:1100px){
-
-  .cards{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .about-grid{
-    grid-template-columns:1fr;
-  }
-
-}
-
-@media(max-width:768px){
-
-  .nav-links{
-    display:none;
-  }
-
-  .cards{
-    grid-template-columns:1fr;
-  }
-
-  .hero h1{
-    font-size:3rem;
-  }
-
-  .section-top h2{
-    font-size:2.6rem;
-  }
-
-  .modal-box{
-    padding:45px 25px;
-  }
-
-  .modal-box h2{
-    font-size:2.1rem;
-  }
-
-}
-
-</style>
 </head>
 
 <body>
 
-<header>
+<a href="#sobre" class="pular-nav">Ir para o conteúdo</a>
+
+<nav class="nav-lateral" id="nav-lateral" aria-label="Navegação por seções">
+
+<a href="#topo" class="nav-ponto ativo" data-secao="topo" aria-label="Início">
+<i class="fas fa-arrow-up" aria-hidden="true"></i>
+<span>Início</span>
+</a>
+
+<a href="#sobre" class="nav-ponto" data-secao="sobre" aria-label="Sobre nós">
+<i class="fas fa-arrow-down" aria-hidden="true"></i>
+<span>Sobre</span>
+</a>
+
+<a href="#imoveis" class="nav-ponto" data-secao="imoveis" aria-label="Imóveis">
+<i class="fas fa-arrow-down" aria-hidden="true"></i>
+<span>Imóveis</span>
+</a>
+
+<a href="#avaliacoes" class="nav-ponto" data-secao="avaliacoes" aria-label="Avaliações">
+<i class="fas fa-arrow-down" aria-hidden="true"></i>
+<span>Avaliações</span>
+</a>
+
+<a href="#contato" class="nav-ponto" data-secao="contato" aria-label="Contato">
+<i class="fas fa-arrow-down" aria-hidden="true"></i>
+<span>Contato</span>
+</a>
+
+</nav>
+
+<header id="topo">
 
 <nav class="navbar" id="navbar">
 
@@ -742,16 +78,16 @@ PG
 
 <a href="#sobre">Sobre</a>
 <a href="#imoveis">Imóveis</a>
+<a href="#avaliacoes">Avaliações</a>
 <a href="#contato">Contato</a>
 
-<!-- NOVO: abre o modal -->
 <a href="#" class="nav-cta" data-abrir-cadastro>Criar conta</a>
 
 </div>
 
-<div class="nav-contact">
-<i class="fas fa-phone"></i>
-</div>
+<a href="tel:+5561999999999" class="nav-contact" aria-label="Ligar para a Plano Gestão Imobiliária">
+<i class="fas fa-phone" aria-hidden="true"></i>
+</a>
 
 </div>
 
@@ -784,7 +120,6 @@ Conheça os imóveis
 Agendar visita
 </a>
 
-<!-- NOVO: segundo ponto de abertura do modal -->
 <a href="#" class="btn btn-outline" data-abrir-cadastro>
 Criar conta
 </a>
@@ -796,8 +131,6 @@ Criar conta
 </div>
 
 </header>
-
-<!-- SOBRE -->
 
 <section id="sobre">
 
@@ -845,8 +178,6 @@ Fale conosco
 
 </section>
 
-<!-- IMÓVEIS -->
-
 <section id="imoveis">
 
 <div class="container">
@@ -859,117 +190,129 @@ Fale conosco
 
 </div>
 
-<div class="cards">
+<div class="carrossel" id="carrossel">
+
+<button class="carrossel-seta anterior" id="carrossel-anterior" aria-label="Imóveis anteriores">
+<i class="fas fa-chevron-left" aria-hidden="true"></i>
+</button>
+
+<div class="carrossel-janela" id="carrossel-janela">
+
+<div class="carrossel-trilha" id="carrossel-trilha">
 
 <div class="card">
-
 <div class="card-image">
-
 <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" alt="Residência Unique">
-
-<div class="badge">
-LANÇAMENTO
+<div class="badge">LANÇAMENTO</div>
 </div>
-
-</div>
-
 <div class="card-content">
-
 <h3>Residência Unique</h3>
-
-<div class="location">
-Lago Sul
-</div>
-
-<p>
-Arquitetura contemporânea com vista privilegiada para o Lago Paranoá.
-</p>
-
+<div class="location">Lago Sul</div>
+<p>Arquitetura contemporânea com vista privilegiada para o Lago Paranoá.</p>
 <div class="details">
-
 <span>820m²</span>
 <span>5 suítes</span>
 <span>6 vagas</span>
-
 </div>
-
 </div>
-
 </div>
 
 <div class="card">
-
 <div class="card-image">
-
 <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070&auto=format&fit=crop" alt="Penthouse Vista Livre">
-
-<div class="badge">
-COBERTURA
+<div class="badge">COBERTURA</div>
 </div>
-
-</div>
-
 <div class="card-content">
-
 <h3>Penthouse Vista Livre</h3>
-
-<div class="location">
-Sudoeste
-</div>
-
-<p>
-Cobertura duplex sofisticada com terraço panorâmico e elevador privativo.
-</p>
-
+<div class="location">Sudoeste</div>
+<p>Cobertura duplex sofisticada com terraço panorâmico e elevador privativo.</p>
 <div class="details">
-
 <span>560m²</span>
 <span>4 suítes</span>
 <span>4 vagas</span>
-
 </div>
-
 </div>
-
 </div>
 
 <div class="card">
-
 <div class="card-image">
-
 <img src="https://images.unsplash.com/photo-1575517111476-4f6c2e8b4b5a?q=80&w=2070&auto=format&fit=crop" alt="Mansão Jardim Secreto">
-
-<div class="badge">
-EXCLUSIVO
+<div class="badge">EXCLUSIVO</div>
 </div>
-
-</div>
-
 <div class="card-content">
-
 <h3>Mansão Jardim Secreto</h3>
-
-<div class="location">
-Park Way
-</div>
-
-<p>
-Residência clássica rodeada por jardins privativos e áreas premium de lazer.
-</p>
-
+<div class="location">Park Way</div>
+<p>Residência clássica rodeada por jardins privativos e áreas premium de lazer.</p>
 <div class="details">
-
 <span>1500m²</span>
 <span>6 suítes</span>
 <span>10 vagas</span>
+</div>
+</div>
+</div>
 
+<div class="card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2070&auto=format&fit=crop" alt="Villa Supreme">
+<div class="badge">NOVO</div>
+</div>
+<div class="card-content">
+<h3>Villa Supreme</h3>
+<div class="location">Lago Norte</div>
+<p>Residência moderna com fachada minimalista e integração total com o jardim.</p>
+<div class="details">
+<span>920m²</span>
+<span>5 suítes</span>
+<span>7 vagas</span>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2070&auto=format&fit=crop" alt="Casa Alvorada">
+<div class="badge">ALTO PADRÃO</div>
+</div>
+<div class="card-content">
+<h3>Casa Alvorada</h3>
+<div class="location">Noroeste</div>
+<p>Projeto assinado com pé-direito duplo, adega climatizada e piscina aquecida.</p>
+<div class="details">
+<span>680m²</span>
+<span>4 suítes</span>
+<span>5 vagas</span>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2070&auto=format&fit=crop" alt="Refúgio das Palmeiras">
+<div class="badge">EXCLUSIVO</div>
+</div>
+<div class="card-content">
+<h3>Refúgio das Palmeiras</h3>
+<div class="location">Jardim Botânico</div>
+<p>Terreno amplo com paisagismo tropical e vista aberta para o cerrado.</p>
+<div class="details">
+<span>1100m²</span>
+<span>5 suítes</span>
+<span>8 vagas</span>
+</div>
+</div>
 </div>
 
 </div>
 
 </div>
 
+<button class="carrossel-seta proximo" id="carrossel-proximo" aria-label="Próximos imóveis">
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+</button>
+
 </div>
+
+<div class="carrossel-indicadores" id="carrossel-indicadores" role="tablist" aria-label="Posição do carrossel"></div>
 
 <div class="more-properties-wrapper">
 
@@ -983,7 +326,108 @@ Veja mais imóveis
 
 </section>
 
-<!-- CONTATO -->
+<section id="avaliacoes">
+
+<div class="container">
+
+<div class="section-top">
+
+<span>Sua opinião</span>
+
+<h2>Avalie sua experiência</h2>
+
+</div>
+
+<div class="avaliacoes-grid">
+
+<div class="avaliacao-form">
+
+<h3>Como foi seu atendimento?</h3>
+
+<p class="avaliacao-intro">
+Conte como foi sua experiência com nosso corretor. Leva menos de um minuto.
+</p>
+
+<form id="form-avaliacao" novalidate>
+
+<div class="field-avaliacao">
+<label for="avaliacao-nome">Seu nome</label>
+<input type="text" id="avaliacao-nome" placeholder="Como quer ser chamado" autocomplete="name">
+</div>
+
+<div class="field-avaliacao">
+<span class="label-estrelas">Nota para o corretor</span>
+<div class="estrelas" id="estrelas" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+
+<button type="button" class="estrela" data-nota="1" role="radio" aria-checked="false" aria-label="1 estrela">
+<i class="fas fa-star" aria-hidden="true"></i>
+</button>
+
+<button type="button" class="estrela" data-nota="2" role="radio" aria-checked="false" aria-label="2 estrelas">
+<i class="fas fa-star" aria-hidden="true"></i>
+</button>
+
+<button type="button" class="estrela" data-nota="3" role="radio" aria-checked="false" aria-label="3 estrelas">
+<i class="fas fa-star" aria-hidden="true"></i>
+</button>
+
+<button type="button" class="estrela" data-nota="4" role="radio" aria-checked="false" aria-label="4 estrelas">
+<i class="fas fa-star" aria-hidden="true"></i>
+</button>
+
+<button type="button" class="estrela" data-nota="5" role="radio" aria-checked="false" aria-label="5 estrelas">
+<i class="fas fa-star" aria-hidden="true"></i>
+</button>
+
+</div>
+<span class="estrelas-texto" id="estrelas-texto">Selecione uma nota</span>
+</div>
+
+<div class="field-avaliacao">
+<label for="avaliacao-corretor">Corretor que te atendeu</label>
+<select id="avaliacao-corretor">
+<option value="">Selecione (opcional)</option>
+<option value="Ana Beatriz">Ana Beatriz</option>
+<option value="Carlos Mendes">Carlos Mendes</option>
+<option value="Juliana Prado">Juliana Prado</option>
+<option value="Rafael Torres">Rafael Torres</option>
+</select>
+</div>
+
+<div class="field-avaliacao">
+<label for="avaliacao-comentario">Comentário</label>
+<textarea id="avaliacao-comentario" rows="4" placeholder="O que achou do atendimento?"></textarea>
+</div>
+
+<button type="submit" class="btn-avaliacao" id="btn-avaliacao">
+Enviar avaliação
+</button>
+
+</form>
+
+</div>
+
+<div class="avaliacao-mural">
+
+<div class="mural-topo">
+
+<div class="mural-media">
+<strong id="media-nota">—</strong>
+<span class="mural-estrelas" id="media-estrelas"></span>
+<small id="media-total">nenhuma avaliação ainda</small>
+</div>
+
+</div>
+
+<div class="mural-lista" id="mural-lista"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
 
 <section id="contato">
 
@@ -1011,9 +455,9 @@ Veja mais imóveis
 
 <div class="socials">
 
-<a href="#"><i class="fab fa-instagram"></i></a>
-<a href="#"><i class="fab fa-facebook-f"></i></a>
-<a href="#"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+<a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
 
 </div>
 
@@ -1021,14 +465,12 @@ Veja mais imóveis
 
 </footer>
 
-<!-- ===== NOVO: MODAL DE CADASTRO ===== -->
-
 <div class="modal-overlay" id="modal-cadastro" aria-hidden="true">
 
 <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
 
 <button class="modal-close" id="fechar-modal" aria-label="Fechar">
-<i class="fas fa-times"></i>
+<i class="fas fa-times" aria-hidden="true"></i>
 </button>
 
 <div id="modal-form-area">
@@ -1066,7 +508,7 @@ Tenha acesso antecipado a lançamentos exclusivos e acompanhe seus imóveis favo
 <div class="password-wrap">
 <input type="password" id="senha" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
 <button type="button" class="toggle-pass" data-target="senha" aria-label="Mostrar senha">
-<i class="fas fa-eye"></i>
+<i class="fas fa-eye" aria-hidden="true"></i>
 </button>
 </div>
 <span class="error"></span>
@@ -1077,7 +519,7 @@ Tenha acesso antecipado a lançamentos exclusivos e acompanhe seus imóveis favo
 <div class="password-wrap">
 <input type="password" id="confirma" placeholder="Repita a senha" autocomplete="new-password">
 <button type="button" class="toggle-pass" data-target="confirma" aria-label="Mostrar senha">
-<i class="fas fa-eye"></i>
+<i class="fas fa-eye" aria-hidden="true"></i>
 </button>
 </div>
 <span class="error"></span>
@@ -1105,7 +547,7 @@ Já tem uma conta? <a href="login.html">Entrar</a>
 
 <div class="modal-success" id="modal-success">
 
-<i class="fas fa-check"></i>
+<i class="fas fa-check" aria-hidden="true"></i>
 
 <h2>Conta criada</h2>
 
@@ -1123,240 +565,10 @@ Continuar navegando
 
 </div>
 
-<!-- ===== FIM DO MODAL ===== -->
-
-<script>
-
-/* NAVBAR AO ROLAR */
-
-const navbar = document.getElementById('navbar');
-
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
-
-/* ===== ABRIR / FECHAR MODAL ===== */
-
-const modal = document.getElementById('modal-cadastro');
-const formArea = document.getElementById('modal-form-area');
-const successArea = document.getElementById('modal-success');
-const form = document.getElementById('form-cadastro');
-const btn = document.getElementById('btn-enviar');
-const termos = document.getElementById('termos');
-const termosField = document.getElementById('f-termos');
-const tel = document.getElementById('telefone');
-
-let ultimoFoco = null;
-
-function abrirModal(){
-
-  ultimoFoco = document.activeElement;
-
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-
-  document.body.style.overflow = 'hidden';
-
-  setTimeout(() => document.getElementById('nome').focus(), 350);
-
-}
-
-function fecharModal(){
-
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-
-  document.body.style.overflow = '';
-
-  if(ultimoFoco) ultimoFoco.focus();
-
-}
-
-/* qualquer elemento com data-abrir-cadastro abre o modal */
-document.querySelectorAll('[data-abrir-cadastro]').forEach(el => {
-
-  el.addEventListener('click', e => {
-    e.preventDefault();
-    abrirModal();
-  });
-
-});
-
-document.getElementById('fechar-modal').addEventListener('click', fecharModal);
-
-/* clique fora do card fecha */
-modal.addEventListener('click', e => {
-  if(e.target === modal) fecharModal();
-});
-
-/* ESC fecha */
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && modal.classList.contains('open')) fecharModal();
-});
-
-/* fechar a partir da tela de sucesso e resetar */
-document.getElementById('fechar-sucesso').addEventListener('click', () => {
-
-  form.reset();
-
-  Object.keys(campos).forEach(chave => {
-    campos[chave].input.closest('.field').classList.remove('invalid');
-    campos[chave].input.closest('.field').querySelector('.error').textContent = '';
-  });
-
-  termosField.style.color = 'rgba(255,255,255,.55)';
-
-  btn.disabled = false;
-  btn.textContent = 'Criar conta';
-
-  successArea.style.display = 'none';
-  formArea.style.display = 'block';
-
-  fecharModal();
-
-});
-
-/* ===== MOSTRAR / OCULTAR SENHA ===== */
-
-document.querySelectorAll('.toggle-pass').forEach(botao => {
-
-  botao.addEventListener('click', () => {
-
-    const input = document.getElementById(botao.dataset.target);
-    const icon = botao.querySelector('i');
-    const visivel = input.type === 'text';
-
-    input.type = visivel ? 'password' : 'text';
-
-    icon.classList.toggle('fa-eye', visivel);
-    icon.classList.toggle('fa-eye-slash', !visivel);
-
-  });
-
-});
-
-/* ===== VALIDAÇÃO ===== */
-
-const campos = {
-  nome: {
-    input: document.getElementById('nome'),
-    regra: v => v.trim().length >= 3 || 'Informe seu nome completo.'
-  },
-  email: {
-    input: document.getElementById('email'),
-    regra: v => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) || 'Informe um e-mail válido.'
-  },
-  senha: {
-    input: document.getElementById('senha'),
-    regra: v => v.length >= 8 || 'A senha precisa ter ao menos 8 caracteres.'
-  },
-  confirma: {
-    input: document.getElementById('confirma'),
-    regra: v => v === document.getElementById('senha').value || 'As senhas não coincidem.'
-  }
-};
-
-function validarCampo(chave){
-
-  const { input, regra } = campos[chave];
-  const field = input.closest('.field');
-  const resultado = regra(input.value);
-
-  if(resultado === true){
-    field.classList.remove('invalid');
-    field.querySelector('.error').textContent = '';
-    return true;
-  }
-
-  field.classList.add('invalid');
-  field.querySelector('.error').textContent = resultado;
-  return false;
-
-}
-
-Object.keys(campos).forEach(chave => {
-
-  campos[chave].input.addEventListener('blur', () => validarCampo(chave));
-
-  campos[chave].input.addEventListener('input', () => {
-    if(campos[chave].input.closest('.field').classList.contains('invalid')){
-      validarCampo(chave);
-    }
-  });
-
-});
-
-/* ===== MÁSCARA DE TELEFONE ===== */
-
-tel.addEventListener('input', () => {
-
-  let v = tel.value.replace(/\D/g, '').slice(0, 11);
-
-  if(v.length > 6){
-    v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
-  } else if(v.length > 2){
-    v = `(${v.slice(0,2)}) ${v.slice(2)}`;
-  } else if(v.length > 0){
-    v = `(${v}`;
-  }
-
-  tel.value = v;
-
-});
-
-/* ===== ENVIO SIMULADO ===== */
-
-form.addEventListener('submit', e => {
-
-  e.preventDefault();
-
-  let valido = true;
-
-  Object.keys(campos).forEach(chave => {
-    if(!validarCampo(chave)) valido = false;
-  });
-
-  if(!termos.checked){
-    termosField.style.color = '#e08a8a';
-    valido = false;
-  } else {
-    termosField.style.color = 'rgba(255,255,255,.55)';
-  }
-
-  if(!valido) return;
-
-  btn.disabled = true;
-  btn.textContent = 'Criando conta...';
-
-  setTimeout(() => {
-
-    const usuario = {
-      nome: campos.nome.input.value.trim(),
-      email: campos.email.input.value.trim().toLowerCase(),
-      telefone: tel.value.trim(),
-      criadoEm: new Date().toISOString()
-    };
-
-    try{
-      localStorage.setItem('pg_usuario', JSON.stringify(usuario));
-      localStorage.setItem('pg_sessao', JSON.stringify({
-        nome: usuario.nome,
-        email: usuario.email,
-        desde: usuario.criadoEm
-      }));
-    }catch(err){}
-
-    formArea.style.display = 'none';
-
-    document.getElementById('nome-user').textContent = usuario.nome.split(' ')[0];
-
-    successArea.style.display = 'block';
-
-  }, 1100);
-
-});
-
-</script>
+<script src="script.js"></script>
+<script src="carrossel.js"></script>
+<script src="avaliacoes.js"></script>
+<script src="acessibilidade.js"></script>
 
 </body>
 </html>
