@@ -128,5 +128,3 @@ As cores ficam todas em variáveis CSS no `:root`, o que permitiu implementar o 
 O vinho aparece em duas variantes porque a mesma cor não funciona em fundos claros e escuros: `#8E2F42` rende 7,4:1 sobre o creme, enquanto `#C9748A` rende 5,7:1 sobre o painel escuro.
 
 ---
-
-## Estrutura do projeto
